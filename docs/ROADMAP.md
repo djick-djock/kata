@@ -1,6 +1,16 @@
 # Kata roadmap
 
-Source for the roadmap section of the progress artifact. One line per item: `- **Title** — detail`. Sections: Done, Next, Later.
+Source for the roadmap section of the progress artifact, for both builds of Kata. One line per item: `- **Title** — detail`. Sections: Done, Next, Later.
+
+## Scope
+
+Kata has one codebase and two builds: Kata Light (web, GitHub Pages) and Kata Android. Each Next and Later item starts its title with its scope:
+
+- `[Common]`: made once, reaches both builds. The default when a request does not say.
+- `[Android]`: needs the phone or Health Connect. Kata Light must keep working without it.
+- `[Web]`: only concerns the web app or its hosting.
+
+A request that names one app but touches shared behaviour is still `[Common]`, unless the owner says to limit it. Tickets carry the same value on a `Scope:` line.
 
 ## Done
 
@@ -10,21 +20,30 @@ Source for the roadmap section of the progress artifact. One line per item: `- *
 - **Log activity** — runs, walks, bike and swim logged by hand, counted in streak, calendar and stats.
 - **Feedback round 1** — exercise info from the picker and from routine steps, written details for custom exercises, and Owner mode reworked to list custom exercises in use (plus reading a backup file) instead of importing drawings.
 - **Backup and Owner mode** — export and restore of all data with a 14-day nudge, hidden Owner mode, Request drawing prompt and local drawing import.
+- **Hosting for family and friends** — the web app stays public on GitHub Pages as Kata Light.
 
 ## Next
 
-- **Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
-
-- **Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
-- **Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.
-- **Decide how to host it for family and friends** — Pages needs a public repo on the free plan. Keep it public (no personal data in it) or move to another static host before making it private.
-- **Device checks still pending** — touch drag in the builder, the real share sheet, installed-app storage grant, timing after leaving the app.
+- **[Android] Kata Android shell** — the same app installed on the phone, with sound, vibration, screen-awake and backup checked again. Spec in `.scratch/kata-android/`.
+- **[Android] Private signed builds** — the APK is built by a private repo and installed from the phone; public later.
+- **[Common] Move data between the two apps** — with the existing backup file.
+- **[Android] Import watch workouts** — from Health Connect, where Gadgetbridge writes them. Replaces file import and Strava sync.
+- **[Common] Workout details** — heart rate, pace and calories of an imported workout; design to approve first.
+- **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
+- **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
+- **[Common] Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.
+- **[Web] Device checks still pending** — touch drag in the builder, the real share sheet, installed-app storage grant, timing after leaving the app.
 
 ## Later
 
-- **Phase 2: import watch runs from a file** — GPX, TCX or FIT exported from Strava or Huawei Health, parsed on the phone. A short spike first to check what is possible.
-- **Phase 3: automatic Strava sync** — needs the Raspberry Pi service because Strava's sign-in needs a secret kept on a server. Huawei already pushes to Strava, so Strava is the single source.
-- **Raspberry Pi request service** — separate project: takes app-tagged requests (like drawing requests) and answers them with Claude. Kata already has the request seam; only a new transport is needed.
-- **French interface** — all exercise text already has language slots; the screens still need translating.
-- **Week and year history views** — the data is already stored in full detail.
-- **Weekly schedule and reminders** — not planned yet; left out of v1 on purpose.
+- **[Android] Record runs with the phone's GPS** — the phone is often carried for music, so Kata can record the route itself and attach it to the watch workout. Needs the location permission and a notification while recording.
+- **[Android] Route map** — show a workout's route when there is one; must work without the internet or a map service.
+- **[Android] Daily heart rate and steps** — including the average heart rate of a Kata session.
+- **[Android] Sleep** — as much detail as the watch gives.
+- **[Android] Health dashboard** — last, once the reliable data is known.
+- **[Android] Background import** — without opening the app.
+- **[Android] Public APK** — once it has been used for a while and works with other sources.
+- **[Common] Raspberry Pi request service** — separate project: takes app-tagged requests (like drawing requests) and answers them with Claude. Kata already has the request seam; only a new transport is needed.
+- **[Common] French interface** — all exercise text already has language slots; the screens still need translating.
+- **[Common] Week and year history views** — the data is already stored in full detail.
+- **[Common] Weekly schedule and reminders** — not planned yet; left out of v1 on purpose.

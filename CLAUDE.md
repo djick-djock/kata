@@ -6,6 +6,15 @@ Read `docs/PRODUCT_SPEC.md` and `docs/DESIGN_SYSTEM.md` before building any scre
 
 Specs live in `.scratch/`. Start with `.scratch/kata-v1/spec.md` (overview and build order); each slice has its own spec.
 
+## Two builds, one codebase
+
+Kata has two builds from the same code: Kata Light (web, on GitHub Pages, for everyone) and Kata Android (the same app plus phone and watch features). Spec: `.scratch/kata-android/spec.md`.
+
+- Give every request a scope: `common` (default), `android` or `web`. If a request names one app but touches shared behaviour, make it common so both get it, and say so. Ask when it is unclear.
+- Say the scope in your reply and on the ticket's `Scope:` line. Keep `docs/ROADMAP.md` current; its items carry the same scopes.
+- Shared code stays in shared files: never copy a screen to make an Android version. Device differences go in `app/src/platform/`, Android-only features in `app/src/health/`.
+- Both builds keep the same database schema and backup format. Once the Android build exists, a common change must pass tests and both builds.
+
 ## Agent skills
 
 ### Issue tracker
