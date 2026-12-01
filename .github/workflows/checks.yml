@@ -1,0 +1,61 @@
+name: Check both builds
+
+# Kata Light (web) and Kata Android come from the same code, so both must build.
+# Separate from the Pages deploy on purpose: an Android failure never holds back the web app.
+# Nothing is uploaded here: signed APKs come from a private repo.
+on:
+  pull_request:
+    paths: ['app/**', '.github/workflows/checks.yml']
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/checks.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: the build version is the git commit count
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build # fails if Android code is in the bundle
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history: versionCode is the git commit count
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - run: npm run build:android
+      - run: ./gradlew assembleDebug
+        working-directory: app/android

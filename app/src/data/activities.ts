@@ -20,6 +20,7 @@ export interface ActivityInput {
   startedAt: number
   durationSeconds: number
   distanceKm?: number
+  calories?: number
   feel?: Feel
   notes?: string
   source?: string
@@ -68,6 +69,7 @@ export function toActivityRow(input: ActivityInput, id: string = input.id ?? uid
     source: input.source ?? 'manual',
   }
   if (input.distanceKm !== undefined) row.distanceKm = input.distanceKm
+  if (input.calories !== undefined) row.calories = input.calories
   if (input.feel) row.feel = input.feel
   const notes = input.notes?.trim()
   if (notes) row.notes = notes

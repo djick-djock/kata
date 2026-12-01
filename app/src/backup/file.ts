@@ -9,7 +9,8 @@ export function backupFileName(doc: BackupDocument): string {
 export async function saveBackupFile(doc: BackupDocument): Promise<boolean> {
   const name = backupFileName(doc)
   const json = JSON.stringify(doc)
-  if (__ANDROID__) return shareFileNative(name, json, 'Kata backup')
+  const shared = await shareFileNative(name, json, 'Kata backup')
+  if (shared !== undefined) return shared
   const file = new File([json], name, { type: 'application/json' })
   if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && navigator.canShare?.({ files: [file] })) {
     try {

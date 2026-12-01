@@ -55,11 +55,11 @@ So a route is optional everywhere, and distance may be an estimate.
 - **Type:** running and treadmill become Run; walking and hiking Walk; biking and stationary biking Bike; pool and open water Swim; anything else Other, with the workout's name in the notes.
 - **Fields:** start, duration, distance, average and maximum heart rate, a heart-rate series of at most one point per 10 seconds, calories. A missing value stays missing, never zero.
 - **Identity:** `source` is `health-connect` and `externalId` is the Health Connect record id. A record with a known id is skipped. A record from the same source app with the same type starting within 60 seconds of an imported one is the same workout rewritten: skip it and store the new id.
-- **Already logged by hand:** when a manual activity of the same type overlaps at least half of the workout, fill only its empty distance and heart rate and store the id. Its other values stay.
-- **Recorded during a Kata session:** when a Kata session overlaps at least half of the workout, do not create an activity (it would count twice). The daily heart rate spec decides how to attach that data.
+- **Already logged by hand:** when a manual activity of the same type overlaps at least half of the workout, fill only its empty distance, calories and heart rate and store the id. Its other values stay.
+- **Recorded during a Kata session:** when a Kata session overlaps at least half of the workout, do not create an activity (it would count twice). A session with no step done is not an active day and does not hide the workout. The daily heart rate spec decides how to attach that data.
 - **User changes win:** import never changes an activity again after creating it. A deleted imported activity does not come back. A workout deleted in Health Connect stays in Kata.
-- **First import:** the last 30 days, the Health Connect limit without the extra history permission.
-- Sync position is device-local, like the last backup date. Ignored ids are stored with the data, so they travel in backups.
+- **Period read:** the last 30 days every time (the Health Connect limit without the extra history permission), further back after a longer pause. A watch can sync late, and reading again changes nothing. After choosing another source app, only workouts that start after the choice, so runs already imported from the first app do not come twice.
+- The last sync date is device-local, like the last backup date. Every handled workout (id, app, type, start, outcome) is kept in one settings row, so it travels in backups; that is what stops a deleted or rewritten workout from coming back.
 
 ## Testing Decisions
 

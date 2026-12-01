@@ -9,6 +9,12 @@ Status: ready-for-agent
 
 - [ ] A GitHub workflow runs tests, the web build and the Android debug build on pull requests
 - [ ] The Android build also runs on pushes to `main`; its failure does not hold back the Pages deploy
-- [ ] A check fails if the web bundle contains code from `app/src/health/`
-- [ ] A check fails if a screen in `app/src/screens/` imports Capacitor directly
-- [ ] No APK is published from this repo
+- [x] A check fails if the web bundle contains code from `app/src/health/`
+- [x] A check fails if a screen in `app/src/screens/` imports Capacitor directly
+- [x] No APK is published from this repo
+
+## Notes
+
+- `.github/workflows/checks.yml` runs on pull requests and on `main`, apart from the Pages deploy. Its first run on GitHub is still to be seen, so those two items stay open. The same commands passed in a fresh clone.
+- The web build itself fails when code from `src/health` or Capacitor is in the bundle (`vite.config.ts`), so the Pages deploy is covered too. Tried with an import added on purpose.
+- `src/platform/scope.test.ts` fails when anything outside `src/platform` and `src/health` mentions Capacitor or `__ANDROID__`. Tried the same way.

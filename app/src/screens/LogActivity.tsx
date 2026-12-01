@@ -45,7 +45,7 @@ export function LogActivity() {
   const [tried, setTried] = useState(false)
   const [saving, setSaving] = useState(false)
   // Kept so editing never drops fields this form does not show.
-  const [keep, setKeep] = useState<{ source?: string; externalId?: string; route?: unknown; heartRate?: unknown }>({})
+  const [keep, setKeep] = useState<{ calories?: number; source?: string; externalId?: string; route?: unknown; heartRate?: unknown }>({})
 
   useEffect(() => {
     if (!id) return
@@ -59,7 +59,7 @@ export function LogActivity() {
       setH(total >= 3600 ? String(Math.floor(total / 3600)) : ''); setM(String(Math.floor((total % 3600) / 60))); setS(String(total % 60))
       setDist(a.distanceKm === undefined ? '' : String(a.distanceKm))
       setFeel(a.feel); setNotes(a.notes ?? '')
-      setKeep({ source: a.source, externalId: a.externalId, route: a.route, heartRate: a.heartRate })
+      setKeep({ calories: a.calories, source: a.source, externalId: a.externalId, route: a.route, heartRate: a.heartRate })
       setReady(true)
     }, () => live && setMissing(true))
     return () => { live = false }

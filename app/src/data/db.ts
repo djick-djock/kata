@@ -51,6 +51,8 @@ export interface ActivityRow {
   durationSeconds: number
   /** Kilometres. Absent when not entered. */
   distanceKm?: number
+  /** Kilocalories, from an import. */
+  calories?: number
   feel?: Feel
   notes?: string
   /** Where it came from: 'manual' now; later imports use e.g. 'gpx' or 'strava'. */
