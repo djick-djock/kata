@@ -19,6 +19,7 @@ import './routines.css'
 const MAX_SWITCH_PAUSE = 60
 
 const PERSIST_TEXT: Record<PersistState, string> = {
+  native: "Kept in the app's storage on this phone",
   granted: 'Granted: the browser should keep your data',
   denied: 'Not granted: the browser may clear data when space is low',
   unsupported: 'Not supported by this browser',

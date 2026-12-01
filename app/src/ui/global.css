@@ -15,7 +15,7 @@ body {
 button { font: inherit; color: inherit; }
 h1, h2, p { margin: 0; }
 
-.shell { display: flex; flex-direction: column; height: 100%; max-width: 640px; margin: 0 auto; }
+.shell { padding-top: env(safe-area-inset-top); display: flex; flex-direction: column; height: 100%; max-width: 640px; margin: 0 auto; }
 .shell__main { flex: 1; overflow-y: auto; padding: var(--space-6) var(--space-5) var(--space-7); }
 
 .brand { display: flex; align-items: center; gap: var(--space-3); font-family: var(--font-display); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }

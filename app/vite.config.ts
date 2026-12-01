@@ -28,12 +28,15 @@ const appVersionLabel = shortSha ? `${appVersion} · ${shortSha}` : appVersion
 // Base path is configurable: VITE_BASE=/other/ npm run build. Default suits GitHub Pages.
 const base = process.env.VITE_BASE ?? '/kata/'
 
-export default defineConfig({
-  base,
-  define: { __APP_VERSION__: JSON.stringify(appVersionLabel) },
+// `--mode android` builds the code for the Android shell (app/android): root base, no service worker, own output.
+export default defineConfig(({ mode }) => ({
+  base: mode === 'android' ? '/' : base,
+  build: { outDir: mode === 'android' ? 'dist-android' : 'dist' },
+  define: { __APP_VERSION__: JSON.stringify(appVersionLabel), __ANDROID__: JSON.stringify(mode === 'android') },
   plugins: [
     react(),
     VitePWA({
+      disable: mode === 'android',
       registerType: 'autoUpdate',
       injectRegister: false, // registered explicitly in src/platform/pwa.ts
       includeAssets: ['favicon.svg'],
@@ -61,4 +64,4 @@ export default defineConfig({
     }),
   ],
   test: { include: ['src/**/*.test.{ts,tsx}'], setupFiles: ['src/test/setup.ts'] },
-})
+}))

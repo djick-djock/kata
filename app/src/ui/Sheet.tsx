@@ -1,8 +1,10 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { useBackHandler } from '../platform/back'
 
 /** Bottom sheet over a dark scrim. Closes on scrim tap or Escape. */
 export function Sheet({ title, onClose, action, children, tall }: { title: string; onClose: () => void; action?: ReactNode; children: ReactNode; tall?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
+  useBackHandler(onClose)
   useEffect(() => {
     ref.current?.focus()
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()

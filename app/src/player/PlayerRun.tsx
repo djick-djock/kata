@@ -3,6 +3,7 @@ import { findExercise, drawingFor, type Category } from '../catalog'
 import { DEFAULT_SETTINGS, type PlayerSettings } from '../data/settings'
 import type { CuePlayer } from '../audio/cue-player'
 import { createSession, type Routine, type SessionMode, type SessionResult, type SessionState } from '../engine'
+import { useBackHandler } from '../platform/back'
 import { createWakeLock } from '../platform/wake-lock'
 import { vibrate } from '../platform/vibration'
 import { Drawing } from '../ui/Drawing'
@@ -124,6 +125,13 @@ export function PlayerRun({ routine, mode, settings, cuePlayer, onFinished, now 
     }
   }, [session, cuePlayer, routine.id, routine.name, mode])
 
+  const askStop = () => {
+    pausedByConfirm.current = view.status === 'running' && view.current?.phase !== 'reps'
+    if (pausedByConfirm.current) session.pause()
+    setConfirming(true)
+  }
+  useBackHandler(askStop, view.status !== 'finished' && view.status !== 'stopped')
+
   const items = session.plan.items
   const item = view.current
   if (!item || view.status === 'finished' || view.status === 'stopped') {
@@ -148,11 +156,6 @@ export function PlayerRun({ routine, mode, settings, cuePlayer, onFinished, now 
   const meta2 = isReps && !waiting ? `Step ${stepNo} of ${session.plan.stepCount}` : timeLeftText(view.routineRemainingMs, view.approximate)
   const bigPanel = isReps || waiting // dark layout without a ring
 
-  const askStop = () => {
-    pausedByConfirm.current = view.status === 'running' && !isReps
-    if (pausedByConfirm.current) session.pause()
-    setConfirming(true)
-  }
   const keepGoing = () => {
     setConfirming(false)
     if (pausedByConfirm.current) session.resume()

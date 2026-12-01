@@ -10,6 +10,15 @@ The real Kata app (Vite, React, TypeScript, Dexie, vite-plugin-pwa). The `spike/
 - `npm run build` - typecheck, then static output in `dist/`
 - `npm run preview` - serve the build at `http://localhost:4173/kata/`
 
+## Android
+
+`android/` is the Capacitor shell for Kata Android (spec in `.scratch/kata-android/`). It needs JDK 21 and the Android SDK (`JAVA_HOME`, `ANDROID_HOME`).
+
+- `npm run build:android` builds the web code into `dist-android/` and copies it into the shell
+- `cd android && ./gradlew assembleDebug` makes `app/build/outputs/apk/debug/app-debug.apk`, installed as "Kata test" next to the real app
+
+`__ANDROID__` is true only in this build. Use it in `src/platform` and `src/health`, never in screens.
+
 ## Layout
 
 `src/ui` shared components and CSS (tokens, theme), `src/screens` tab and pushed screens, `src/data` Dexie database, `src/engine` session engine (empty, later tickets), `src/audio` tone synthesis and cue player, `src/platform` wake lock, vibration, persistent storage, service worker registration.

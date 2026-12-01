@@ -7,9 +7,13 @@ import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
 import { requestPersistentStorage } from './platform/persist'
 import { registerServiceWorker } from './platform/pwa'
+import { registerBackButton } from './platform/back'
+import { resetWakeLock } from './platform/wake-lock'
 
 void requestPersistentStorage()
 registerServiceWorker()
+void registerBackButton()
+void resetWakeLock()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

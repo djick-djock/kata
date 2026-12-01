@@ -16,3 +16,10 @@ Status: ready-for-agent
 - [ ] Storage status text in Settings makes sense on Android
 - [ ] Web behaviour unchanged; tests and both builds pass
 - [ ] Every item above checked on the phone
+
+## Notes
+
+Code done; every item stays open until checked on the phone. On the emulator:
+- Passed: screen held on during a session and released after (also after a page reload), timer right after leaving the app, back button (sheet, player, Home), share sheet for export, file picker for import, backup restore, storage text.
+- Not checked: sound with a music app, real vibration, screen off during a session, video links, copying a request.
+- Back on the player's ready screen goes back like its close button. Layers register with `useBackHandler` in `app/src/platform/back.ts`.
