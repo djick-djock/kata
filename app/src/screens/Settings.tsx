@@ -7,6 +7,7 @@ import { lastBackupLabel, setLastBackup } from '../backup/nudge'
 import { BackupNudge } from '../backup/BackupNudge'
 import { useBackupStatus } from '../backup/useLastBackup'
 import { requestPersistentStorage, type PersistState } from '../platform/persist'
+import { SettingsExtras } from '../platform/extras'
 import { Sheet } from '../ui/Sheet'
 import { saveSetting, useSettings } from '../data/settings'
 import { BackIcon } from '../ui/Icons'
@@ -162,6 +163,7 @@ export function Settings() {
             </section>
           </>
         )}
+        <SettingsExtras />
         <BackupSection />
 
         {owner && (

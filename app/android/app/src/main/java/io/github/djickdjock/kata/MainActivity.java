@@ -1,11 +1,18 @@
 package io.github.djickdjock.kata;
 
 import android.content.res.Configuration;
+import android.os.Bundle;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
+
+    @Override
+    public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(HealthPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
 
     /** The page follows the theme by itself; the system bar icons must follow too. */
     private void matchBarsToTheme(Configuration config) {

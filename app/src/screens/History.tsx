@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useEffect, useMemo, useState } from 'react'
+import { liveQuery } from 'dexie'
 import { listSessions, type SessionRow } from '../data/sessions'
 import { listActivities, type ActivityRow } from '../data/activities'
 import { activityMonthTotals, canGoNext, monthGrid, monthLabel, monthOf, formatDistance, recentItems, shiftMonth, toEntries } from '../history/calendar'
@@ -9,15 +10,15 @@ import { Empty } from '../ui/Empty'
 import { BackupNudge } from '../backup/BackupNudge'
 import './history.css'
 
-/** Everything History shows comes from here. */
+/** Everything History shows comes from here; it follows changes, such as an import. */
 function useHistoryData(): { sessions: SessionRow[]; activities: ActivityRow[] } | undefined {
   const [data, setData] = useState<{ sessions: SessionRow[]; activities: ActivityRow[] }>()
   useEffect(() => {
-    let live = true
-    void Promise.all([listSessions(), listActivities()]).then(([sessions, activities]) => live && setData({ sessions, activities }))
-    return () => {
-      live = false
-    }
+    const sub = liveQuery(() => Promise.all([listSessions(), listActivities()])).subscribe({
+      next: ([sessions, activities]) => setData({ sessions, activities }),
+      error: () => {}, // as before: the header stays alone
+    })
+    return () => sub.unsubscribe()
   }, [])
   return data
 }

@@ -6,6 +6,8 @@ const config: CapacitorConfig = {
   appId: 'io.github.djickdjock.kata',
   appName: 'Kata',
   webDir: 'dist-android',
+  // Capacitor's log prints what plugins return, which would put health data in the phone's log.
+  loggingBehavior: 'none',
 }
 
 export default config

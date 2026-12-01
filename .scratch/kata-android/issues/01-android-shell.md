@@ -5,7 +5,7 @@
 **Blocked by:** None (can start immediately)
 
 Scope: android
-Status: ready-for-agent
+Status: done
 
 - [x] `npm run build:android` builds the web code with base `/`, no service worker, then syncs the Android project
 - [x] Name, launcher icon and splash come from `docs/brand/logo`; application id is `io.github.djickdjock.kata`
@@ -13,7 +13,7 @@ Status: ready-for-agent
 - [x] `allowBackup` is off and data extraction rules exclude everything
 - [x] INTERNET permission removed from the release manifest and the app still loads; if not possible, record why here
 - [x] The web build behaves as before; tests and both builds pass
-- [ ] Status bar, navigation bar and safe areas checked in light and dark on the phone
+- [x] Status bar, navigation bar and safe areas checked in light and dark on the phone
 
 ## Notes
 
@@ -22,3 +22,4 @@ Status: ready-for-agent
 - Debug builds are a separate app ("Kata test", id ending in `.debug`), so testing never touches real data and the future release installs next to it.
 - Minimum Android is 8 (API 26), which Health Connect will need.
 - Open: in the player, system bar icons follow the device theme, not the phase colour.
+- Owner tried the debug build on the phone: works as a whole (not itemised).

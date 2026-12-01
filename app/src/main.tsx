@@ -8,12 +8,14 @@ import { App } from './App'
 import { requestPersistentStorage } from './platform/persist'
 import { registerServiceWorker } from './platform/pwa'
 import { registerBackButton } from './platform/back'
+import { startExtras } from './platform/extras'
 import { resetWakeLock } from './platform/wake-lock'
 
 void requestPersistentStorage()
 registerServiceWorker()
 void registerBackButton()
 void resetWakeLock()
+startExtras()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

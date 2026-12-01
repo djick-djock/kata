@@ -3,4 +3,5 @@
     <string name="title_activity_main">@string/app_name</string>
     <string name="package_name">io.github.djickdjock.kata</string>
     <string name="custom_url_scheme">io.github.djickdjock.kata</string>
+    <string name="health_privacy">Kata reads your workouts, with their distance, calories and heart rate, to show them in your history.\n\nThey stay on this phone. Kata has no account, no server and no access to the internet. They are only in a file if you export a backup.\n\nYou can disconnect in Kata\'s settings at any time.</string>
 </resources>
