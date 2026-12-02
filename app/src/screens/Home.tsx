@@ -4,11 +4,12 @@ import { drawingFor, type Category } from '../catalog'
 import type { KataRoutine } from '../data/routine-types'
 import { listRoutines } from '../data/routines'
 import { useHomeWeek } from '../history/useHomeWeek'
+import { useLatest } from '../history/useLatest'
 import { weekColor } from '../history/home-week'
 import { formatLength } from '../routines/format'
 import { firstExerciseRef, routineTotal, stepCount } from '../routines/model'
 import { Drawing } from '../ui/Drawing'
-import { PlayIcon, PlusIcon, SettingsIcon } from '../ui/Icons'
+import { PlayIcon, PlusIcon, SettingsIcon, WatchIcon } from '../ui/Icons'
 import { KataMark } from '../ui/KataMark'
 import { CATEGORY_LABEL } from './exercise-format'
 import './exercises.css'
@@ -40,6 +41,7 @@ export function Home() {
 
   const starters = useStarterInstall(() => void listRoutines().then(setRoutines))
   const week = useHomeWeek(now)
+  const latest = useLatest(now)
   const pinned = routines?.find((r) => r.pinned)
   const others = (routines ?? []).filter((r) => !r.pinned && stepCount(r) > 0)
   const pinnedTotal = pinned && routineTotal(pinned)
@@ -81,6 +83,32 @@ export function Home() {
               )
             })}
           </ol>
+        </section>
+      )}
+
+      {latest && latest.length > 0 && (
+        <section className="latest" aria-labelledby="latest-h">
+          <h2 id="latest-h" className="home__h latest__h">Latest</h2>
+          <ul className="latest__grid" data-testid="latest">
+            {latest.map((t) => (
+              <li key={t.key}>
+                <Link
+                  to={t.to}
+                  className="ltile"
+                  aria-label={`${t.label}, ${t.when}: ${t.value}${t.detail ? `, ${t.detail}` : ''}${t.partial ? ', stopped early' : ''}${t.imported ? ', from the watch' : ''}`}
+                >
+                  <span className="ltile__head">
+                    <i className="dot" style={{ background: t.color }} />
+                    <span className="ltile__label">{t.label}</span>
+                    {t.imported && <span className="ltile__watch"><WatchIcon size={16} /></span>}
+                  </span>
+                  <span className="ltile__value">{t.value}</span>
+                  {t.detail && <span className="ltile__detail">{t.detail}</span>}
+                  <span className="ltile__when">{t.when}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

@@ -34,3 +34,15 @@
 .week__dot { width: 100%; max-width: 32px; aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 1.5px solid var(--color-line); background: transparent; }
 .week__day[data-today] .week__dot { border: 2.5px solid var(--color-text); }
 .week__day[data-today] .week__label { color: var(--color-text); font-weight: 600; }
+
+/* Latest: newest entry of each type, 2-column grid */
+.latest__h { margin: var(--space-6) 0 var(--space-3); }
+.latest__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+.ltile { box-sizing: border-box; height: 100%; min-height: 48px; display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); color: inherit; text-decoration: none; }
+.ltile:focus-visible { outline: 2px solid var(--color-accentText); outline-offset: 3px; }
+.ltile__head { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.ltile__label { flex: 1; min-width: 0; font-weight: 600; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ltile__watch { flex: none; display: inline-flex; color: var(--color-textMuted); }
+.ltile__value { font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -0.02em; line-height: 1.15; margin-top: var(--space-1); font-variant-numeric: tabular-nums; }
+.ltile__detail { color: var(--color-textMuted); font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ltile__when { margin-top: auto; padding-top: var(--space-1); color: var(--color-textMuted); font-size: 14px; }
