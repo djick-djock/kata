@@ -29,6 +29,7 @@ body:has(.pl) { background: var(--color-phase-ready); }
 
 .pl__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); flex: none; }
 .pl__close { width: 48px; height: 48px; margin: 0 0 0 -12px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--pl-ink); cursor: pointer; }
+.pl__info { margin: 0 -12px 0 0; }
 .pl__meta { display: flex; flex-direction: column; align-items: flex-end; font-size: 15px; color: var(--pl-ink2); padding-top: 2px; }
 .pl__meta strong { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--pl-ink); font-variant-numeric: tabular-nums; }
 
