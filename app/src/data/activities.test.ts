@@ -17,6 +17,14 @@ describe('activities store', () => {
     expect(await getActivity(s.id, store)).toMatchObject({ source: 'gpx', externalId: 'x1', route: [[1, 2]], heartRate: [150] })
   })
 
+  it('an edit keeps imported details', async () => {
+    const store = new KataDB('act-details')
+    const details = { splits: [{ km: 1, meters: 1000, seconds: 330, pace: 330 }], steps: 900, routeBlocked: true as const }
+    const s = await saveActivity({ ...base, source: 'health-connect', externalId: 'w1', details }, store)
+    await saveActivity({ ...(await getActivity(s.id, store))!, notes: 'Edited' }, store)
+    expect(await getActivity(s.id, store)).toMatchObject({ notes: 'Edited', details })
+  })
+
   it('lists newest first and queries a half-open range oldest first', async () => {
     const store = new KataDB('act-list')
     for (const [id, t] of [['a', 100], ['b', 300], ['c', 200]] as const) await saveActivity({ ...base, id, startedAt: t }, store)

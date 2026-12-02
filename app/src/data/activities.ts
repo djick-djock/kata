@@ -1,4 +1,4 @@
-import { db, type ActivityRow, type ActivityType, type Feel, type KataDB } from './db'
+import { db, type ActivityRow, type ActivityType, type Feel, type KataDB, type WorkoutDetails } from './db'
 import { uid } from '../routines/model'
 
 export type { ActivityRow, ActivityType }
@@ -27,6 +27,7 @@ export interface ActivityInput {
   externalId?: string
   route?: unknown
   heartRate?: unknown
+  details?: WorkoutDetails
 }
 
 export interface ActivityErrors {
@@ -76,6 +77,7 @@ export function toActivityRow(input: ActivityInput, id: string = input.id ?? uid
   if (input.externalId) row.externalId = input.externalId
   if (input.route !== undefined) row.route = input.route
   if (input.heartRate !== undefined) row.heartRate = input.heartRate
+  if (input.details !== undefined) row.details = input.details
   return row
 }
 

@@ -42,6 +42,40 @@ export interface SessionRow {
 
 export type ActivityType = 'run' | 'walk' | 'bike' | 'swim' | 'other'
 
+/** [seconds from the start, latitude, longitude] or with altitude in metres; degrees to 5 decimals (about 1 m). */
+export type RoutePoint = [number, number, number] | [number, number, number, number]
+
+/** One kilometre of a workout. The last one can be shorter (`meters` below 1000). */
+export interface Split {
+  /** 1 for the first kilometre. */
+  km: number
+  meters: number
+  seconds: number
+  /** Seconds per km. */
+  pace: number
+  /** Average heart rate in this split, when there are samples. */
+  bpm?: number
+}
+
+/**
+ * Detail data of an imported workout, computed by src/health/details.ts. Every field is optional:
+ * a watch without GPS has no route, an app that only writes totals has no series.
+ * An empty object means "read, nothing found", so the next sync does not read it again.
+ */
+export interface WorkoutDetails {
+  /** Simplified for drawing, at most 500 points, start and end kept. */
+  route?: RoutePoint[]
+  splits?: Split[]
+  /** [seconds from the start, seconds per km or null while stopped], smoothed, at most 200 points. */
+  pace?: [number, number | null][]
+  /** [seconds from the start, steps per minute], at most 200 points. */
+  cadence?: [number, number][]
+  elevationGainM?: number
+  steps?: number
+  /** Health Connect has a route Kata was not allowed to read. A sync fills it once routes are allowed. */
+  routeBlocked?: true
+}
+
 /** An activity done outside Kata. Pace is derived (see data/activities.ts), never stored. */
 export interface ActivityRow {
   id: string
@@ -59,10 +93,12 @@ export interface ActivityRow {
   source: string
   /** Identifier in the source system, to detect duplicate imports. */
   externalId?: string
-  /** Reserved for later imports (route points); unused in v1. */
+  /** Reserved for a later file import (GPX); unused. Health Connect routes are in `details.route`. */
   route?: unknown
-  /** Reserved for later imports (heart-rate samples); unused in v1. */
+  /** Imported heart rate: { avgBpm, maxBpm, series } (src/health/import.ts). Older rows may hold another shape. */
   heartRate?: unknown
+  /** Imported detail data (route, splits, pace...). Optional and not indexed, so no schema version was needed. */
+  details?: WorkoutDetails
 }
 
 /** LEGACY: the removed owner drawing import stored rows here. Nothing reads or writes the table any more; it stays declared so existing databases open and old backups containing it still import. */
