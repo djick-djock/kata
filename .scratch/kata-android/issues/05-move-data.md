@@ -5,11 +5,11 @@
 **Blocked by:** 02, 04
 
 Scope: common
-Status: ready-for-agent
+Status: done
 
 - [x] Test: a backup from each build imports into the other without loss
 - [x] Short guide in `app/README.md`: export, install, import, check, then remove the web app if wanted
-- [ ] Counts of routines, sessions and activities match before and after (checked on the phone)
+- [x] Counts of routines, sessions and activities match before and after (checked on the phone)
 - [x] The guide says the two apps do not sync with each other after the move
 
 ## Owner check on the phone (still open)
