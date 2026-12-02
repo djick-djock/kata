@@ -149,7 +149,7 @@
 .info-btn:focus-visible { outline: 2px solid var(--color-accentText); outline-offset: -2px; }
 .step .info-btn { align-self: center; margin-right: var(--space-1); }
 .field__textarea { height: auto; min-height: 88px; padding: var(--space-3) var(--space-4); resize: vertical; line-height: 1.4; }
-.info-layer { position: fixed; inset: 0; z-index: 60; background: var(--color-bg); }
+.info-layer { position: fixed; inset: 0; z-index: 60; background: var(--color-bg); color: var(--color-text); }
 .step-info__meta { color: var(--color-textMuted); margin: 0 0 var(--space-3); }
 .step-info__text { white-space: pre-wrap; line-height: 1.5; margin: 0; }
 .step-info__hint { color: var(--color-textMuted); margin: 0 0 var(--space-3); }
