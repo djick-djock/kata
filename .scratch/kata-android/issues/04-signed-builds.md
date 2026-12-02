@@ -5,14 +5,14 @@
 **Blocked by:** 01, 02
 
 Scope: android
-Status: ready-for-human
+Status: done
 
 Needs the owner: create the private repo, create the signing key, keep a copy of the key and its password off GitHub, add them as secrets. An agent can write the workflow and the key instructions.
 
 - [x] Workflow runs by hand from the phone and once a day when `main` has new commits
 - [x] Tests pass before the APK is built; `versionCode` is the commit count on `main`
 - [x] A copy of the key and its password exists outside GitHub
-- [ ] Installing build N+1 over build N keeps the data (checked on the phone)
+- [x] Installing build N+1 over build N keeps the data (checked on the phone: 0.1.58 over 0.1.55)
 - [x] The key and passwords are in no commit and no log
 
 ## Notes
