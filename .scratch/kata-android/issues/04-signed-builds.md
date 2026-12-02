@@ -13,4 +13,10 @@ Needs the owner: create the private repo, create the signing key, keep a copy of
 - [ ] Tests pass before the APK is built; `versionCode` is the commit count on `main`
 - [ ] A copy of the key and its password exists outside GitHub
 - [ ] Installing build N+1 over build N keeps the data (checked on the phone)
-- [ ] The key and passwords are in no commit and no log
+- [x] The key and passwords are in no commit and no log
+
+## Notes
+
+- Private repo `kata-android-builds` holds the workflow (`.github/workflows/build.yml`): checks out this repo's `main` with full history, runs `npm ci`, `npm test`, `npm run build:android`, then `assembleRelease` signed from its secrets, verifies the signature and publishes the APK as release `build-<commit count>`. It skips when that release exists.
+- This repo only reads `KATA_KEYSTORE_FILE`, `KATA_KEYSTORE_PASSWORD`, `KATA_KEY_ALIAS` and `KATA_KEY_PASSWORD` from the environment (`app/android/app/build.gradle`); without them the release APK is unsigned.
+- The key was made on the owner's Mac (PKCS12, RSA 4096, 100 years) in a folder outside the repo; the owner moves the key and password to their password manager.
