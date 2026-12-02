@@ -27,11 +27,12 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 - **[Android] Import watch workouts** — from Health Connect, where Gadgetbridge writes them. Replaces file import and Strava sync.
 - **[Android] Workout detail data** — route, per-km splits, pace, cadence, elevation and steps read from Health Connect and kept with the workout.
 - **[Common] Workout details** — every activity opens on a details screen: summary, splits, heart rate and route in tabs; imported workouts marked Watch in History.
+- **[Android] Private signed builds** — built daily by the private repo `kata-android-builds`; a newer build installs over an older one and keeps the data (0.1.58 over 0.1.55).
+- **[Common] Latest on Home** — one tile per type (activities and routine categories) with the newest entry, how long ago and its key numbers, opening its details.
+- **[Common] Used in routines** — an exercise shows how many routines use it and opens the list of them.
 
 ## Next
 
-- **[Common] Latest on Home** — built: one tile per type (activities and routine categories) with the newest entry, how long ago and its key numbers, opening its details. Left: check it on the phone.
-- **[Android] Private signed builds** — built daily by the private repo `kata-android-builds` and installed on the phone (Kata 0.1.55). Left: check that a newer build installs over an older one and keeps the data.
 - **[Common] Move data between the two apps** — tests and guide done (`app/README.md`). Left: compare counts on the phone after the move.
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
 - **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
