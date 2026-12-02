@@ -19,6 +19,7 @@ function bridge(workouts: WorkoutSummary[], status: HealthStatus = all) {
     status: vi.fn(async () => status),
     requestAccess: vi.fn(async () => status),
     openAccessSettings: vi.fn(async () => {}),
+    appName: vi.fn(async () => ({ name: 'Kata' })),
     listWorkouts: vi.fn(async () => ({ workouts, sources: [gb] })),
     readMeasures: vi.fn(async (_o: Parameters<HealthBridge['readMeasures']>[0]): Promise<RawMeasures> => ({ distance: [{ from: NOW - 60 * MIN, to: NOW - 30 * MIN, value: 5000 }], activeCalories: [{ from: NOW - 60 * MIN, to: NOW - 30 * MIN, value: 300 }] })),
     requestRoute: vi.fn(async (): Promise<RouteResult> => ({ state: 'none' })),
