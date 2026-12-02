@@ -5,12 +5,19 @@ import android.os.Build
 import androidx.activity.result.ActivityResult
 import androidx.health.connect.client.HealthConnectClient
 import androidx.health.connect.client.PermissionController
+import androidx.health.connect.client.contracts.ExerciseRouteRequestContract
 import androidx.health.connect.client.permission.HealthPermission
 import androidx.health.connect.client.records.ActiveCaloriesBurnedRecord
 import androidx.health.connect.client.records.DistanceRecord
+import androidx.health.connect.client.records.ElevationGainedRecord
+import androidx.health.connect.client.records.ExerciseRoute
+import androidx.health.connect.client.records.ExerciseRouteResult
 import androidx.health.connect.client.records.ExerciseSessionRecord
 import androidx.health.connect.client.records.HeartRateRecord
 import androidx.health.connect.client.records.Record
+import androidx.health.connect.client.records.SpeedRecord
+import androidx.health.connect.client.records.StepsCadenceRecord
+import androidx.health.connect.client.records.StepsRecord
 import androidx.health.connect.client.records.TotalCaloriesBurnedRecord
 import androidx.health.connect.client.records.metadata.DataOrigin
 import androidx.health.connect.client.request.ReadRecordsRequest
@@ -31,7 +38,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 
-/** Reads workouts from Health Connect for src/health. Read only, and nothing it reads is logged. */
+/** Reads workouts from Health Connect for src/health. Read only, and nothing it reads (values, positions) is logged. */
 @CapacitorPlugin(name = "KataHealth")
 class HealthPlugin : Plugin() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
@@ -42,7 +49,17 @@ class HealthPlugin : Plugin() {
         "activeCalories" to HealthPermission.getReadPermission(ActiveCaloriesBurnedRecord::class),
         "totalCalories" to HealthPermission.getReadPermission(TotalCaloriesBurnedRecord::class),
         "heartRate" to HealthPermission.getReadPermission(HeartRateRecord::class),
+        "speed" to HealthPermission.getReadPermission(SpeedRecord::class),
+        "steps" to HealthPermission.getReadPermission(StepsRecord::class),
+        "cadence" to HealthPermission.getReadPermission(StepsCadenceRecord::class),
+        "elevation" to HealthPermission.getReadPermission(ElevationGainedRecord::class),
     )
+
+    /**
+     * Not in the request above: Health Connect only gives this one in its settings (exercise routes,
+     * "Always allow") or through the per-workout dialog of requestRoute. connect-client 1.1.0 has no constant for it.
+     */
+    private val routePermission = "android.permission.health.READ_EXERCISE_ROUTES"
 
     private val client by lazy { HealthConnectClient.getOrCreate(context) }
 
@@ -70,7 +87,8 @@ class HealthPlugin : Plugin() {
 
     private suspend fun granted(): Set<String> {
         val held = client.permissionController.getGrantedPermissions()
-        return permissions.filterValues { it in held }.keys
+        val route = if (routePermission in held) setOf("route") else emptySet()
+        return permissions.filterValues { it in held }.keys + route
     }
 
     private suspend fun statusObject(): JSObject {
@@ -164,7 +182,35 @@ class HealthPlugin : Plugin() {
         JSObject().put("workouts", JSArray(workouts)).put("sources", JSArray(sources))
     }
 
-    /** Measures written by one app during a workout: { from, to, source }. What is missing or not allowed is left out. */
+    private fun points(route: ExerciseRoute): JSArray = JSArray(
+        route.route.map { p ->
+            val o = JSObject().put("at", p.time.toEpochMilli()).put("lat", p.latitude).put("lon", p.longitude)
+            p.altitude?.let { o.put("alt", it.inMeters) }
+            p.horizontalAccuracy?.let { o.put("acc", it.inMeters) }
+            o
+        },
+    )
+
+    /**
+     * The route of one workout: { state: 'data', points }, 'consent' when Health Connect has one that Kata may
+     * not read yet, or 'none' (no GPS fix, the workout is gone, or it could not be read). Never fails the read.
+     */
+    private suspend fun routeOf(id: String): JSObject = try {
+        when (val r = client.readRecord(ExerciseSessionRecord::class, id).record.exerciseRouteResult) {
+            is ExerciseRouteResult.Data -> JSObject().put("state", "data").put("points", points(r.exerciseRoute))
+            is ExerciseRouteResult.ConsentRequired -> JSObject().put("state", "consent")
+            else -> JSObject().put("state", "none")
+        }
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        JSObject().put("state", "none")
+    }
+
+    /**
+     * Measures written by one app during a workout: { from, to, source, id? }. With the workout's id, its route
+     * too. What is missing or not allowed is left out.
+     */
     @PluginMethod
     fun readMeasures(call: PluginCall) = run(call) {
         val range = TimeRangeFilter.between(time(call, "from"), time(call, "to"))
@@ -190,7 +236,51 @@ class HealthPlugin : Plugin() {
             }
             out.put("heartRate", samples)
         }
+        if ("speed" in access) {
+            val samples = JSArray()
+            for (record in readAll(SpeedRecord::class, range, origin)) for (s in record.samples) {
+                samples.put(JSObject().put("at", s.time.toEpochMilli()).put("mps", s.speed.inMetersPerSecond))
+            }
+            out.put("speed", samples)
+        }
+        if ("cadence" in access) {
+            val samples = JSArray()
+            for (record in readAll(StepsCadenceRecord::class, range, origin)) for (s in record.samples) {
+                samples.put(JSObject().put("at", s.time.toEpochMilli()).put("spm", s.rate))
+            }
+            out.put("cadence", samples)
+        }
+        if ("steps" in access) {
+            out.put("steps", spans(readAll(StepsRecord::class, range, origin)) { Triple(it.startTime, it.endTime, it.count.toDouble()) })
+        }
+        if ("elevation" in access) {
+            out.put("elevation", spans(readAll(ElevationGainedRecord::class, range, origin)) { Triple(it.startTime, it.endTime, it.elevation.inMeters) })
+        }
+        val id = call.getString("id")
+        if (id != null && "exercise" in access) out.put("route", routeOf(id))
         out
+    }
+
+    /** Health Connect's dialog to allow one workout's route: { id }. Resolves { state: 'data', points } or 'none'. */
+    @PluginMethod
+    fun requestRoute(call: PluginCall) {
+        val id = call.getString("id") ?: return call.reject("NoId", "FAILED")
+        try {
+            startActivityForResult(call, ExerciseRouteRequestContract().createIntent(context, id), "routeAnswered")
+        } catch (e: Exception) {
+            call.reject(e.javaClass.simpleName, "FAILED")
+        }
+    }
+
+    @ActivityCallback
+    private fun routeAnswered(call: PluginCall?, result: ActivityResult) {
+        if (call == null) return
+        val route = try {
+            ExerciseRouteRequestContract().parseResult(result.resultCode, result.data)
+        } catch (e: Exception) {
+            null
+        }
+        call.resolve(if (route == null) JSObject().put("state", "none") else JSObject().put("state", "data").put("points", points(route)))
     }
 
     /** Names for the types the import rules know, plus common ones to show in the notes. */

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { ActivityRow, SessionRow } from '../data/db'
 import { activityMonthTotals, toEntries } from '../history/calendar'
 import { currentStreak, monthMarkers, monthStats } from '../history/streak'
-import { activityTypeOf, isKnown, planImport, readFrom, summariseHeartRate, type HandledWorkout, type Workout } from './import'
+import { activityTypeOf, isKnown, needsDetails, planImport, readFrom, summariseHeartRate, type HandledWorkout, type Workout } from './import'
 
 const T = Date.UTC(2026, 10, 20, 12)
 const MIN = 60_000
@@ -48,6 +48,28 @@ describe('fields', () => {
 
   it('ignores a workout with no length or no id, without remembering it', () => {
     expect(plan([run({ endedAt: T }), run({ id: 'b', endedAt: T - 1 }), run({ id: '' }), run({ id: 'c', startedAt: NaN })])).toEqual({ activities: [], handled: [] })
+  })
+})
+
+describe('details', () => {
+  it('a workout read with its detail data gets details, even empty; one read without gets none', () => {
+    const speed = Array.from({ length: 361 }, (_, i) => ({ at: T + i * 5000, mps: 2.8 }))
+    const [a] = plan([run({ distanceMeters: 5000, detail: { speed, steps: 4000 } })]).activities
+    expect(a.details).toMatchObject({ steps: 4000, splits: [{ km: 1, meters: 1000, seconds: 360 }, {}, {}, {}, {}] })
+    expect(plan([run({ detail: {} })]).activities[0].details).toEqual({})
+    expect(plan([run()]).activities[0]).not.toHaveProperty('details')
+  })
+
+  it('needsDetails: an imported activity of the same workout, without details or with a blocked route', () => {
+    const hc = (over: Partial<ActivityRow> = {}) => manual({ id: 'hc-w1', source: 'health-connect', externalId: 'w1', ...over })
+    const w = { id: 'w1', startedAt: T }
+    expect(needsDetails(w, [hc()], false)?.id).toBe('hc-w1')
+    expect(needsDetails(w, [hc({ startedAt: T + 59_000 })], false)).toBeDefined()
+    expect(needsDetails(w, [hc({ startedAt: T + 2 * DAY_MS })], false)).toBeUndefined()
+    expect(needsDetails(w, [hc({ details: {} })], true)).toBeUndefined()
+    expect(needsDetails(w, [hc({ details: { routeBlocked: true } })], false)).toBeUndefined()
+    expect(needsDetails(w, [hc({ details: { routeBlocked: true } })], true)).toBeDefined()
+    expect(needsDetails(w, [manual({ externalId: 'w1' })], true)).toBeUndefined()
   })
 })
 
@@ -121,6 +143,15 @@ describe('already logged by hand', () => {
     expect(plan([run()], { activities: [manual({ type: 'bike' })] }).handled[0].outcome).toBe('imported')
     const two = plan([run(), run({ id: 'w2', sourceApp: 'other' })], { activities: [manual()] })
     expect(two.handled.map((h) => h.outcome)).toEqual(['merged', 'imported'])
+  })
+
+  it('fills empty details too, with splits that add up to the distance the activity shows', () => {
+    const speed = Array.from({ length: 361 }, (_, i) => ({ at: T + i * 5000, mps: 3 }))
+    const w = run({ distanceMeters: 5000, detail: { speed } })
+    const [filled] = plan([w], { activities: [manual({ distanceKm: 4 })] }).activities
+    expect(filled.details!.splits!.map((s) => s.meters)).toEqual([1000, 1000, 1000, 1000])
+    const kept = { steps: 10 }
+    expect(plan([w], { activities: [manual({ details: kept })] }).activities[0].details).toBe(kept)
   })
 
   it('picks the manual activity that overlaps most', () => {

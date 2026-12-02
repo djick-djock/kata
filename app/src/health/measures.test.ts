@@ -29,3 +29,12 @@ it('uses active calories, else the total the app wrote', () => {
   expect(calories({ activeCalories: [], totalCalories: [s(100, 200, 340)] })).toBe(340)
   expect(calories({})).toBeUndefined()
 })
+
+it('passes the detail samples on, with steps and elevation added up', () => {
+  const points = [{ at: 100_000, lat: 45, lon: -73 }]
+  const speed = [{ at: 120_000, mps: 3 }]
+  const d = toMeasures({ speed, steps: [s(100, 150, 400), s(150, 200, 500)], elevation: [s(100, 200, 12)], route: { state: 'data', points } }, 100_000, 200_000).detail
+  expect(d).toEqual({ route: points, routeBlocked: false, speed, cadence: undefined, steps: 900, elevationGainM: 12 })
+  expect(toMeasures({ route: { state: 'consent' } }, 100_000, 200_000).detail).toMatchObject({ routeBlocked: true, route: undefined })
+  expect(toMeasures({ route: { state: 'none' } }, 100_000, 200_000).detail).toMatchObject({ routeBlocked: false, route: undefined })
+})

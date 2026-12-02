@@ -1,9 +1,9 @@
 import { db, type KataDB } from '../data/db'
-import type { HealthBridge } from './bridge'
+import type { HealthBridge, WorkoutSummary } from './bridge'
 import { getConnection, saveConnection } from './connection'
-import { readFrom, type Workout } from './import'
+import { detailsOf, needsDetails, readFrom, type Workout } from './import'
 import { toMeasures } from './measures'
-import { importWorkouts, knownWorkouts } from './store'
+import { fillDetails, importedActivities, importWorkouts, knownWorkouts } from './store'
 
 /** Apps write a workout and its measures one after the other, and an import is final: wait until it is complete. */
 export const SETTLE_MS = 60_000
@@ -37,16 +37,30 @@ async function run(bridge: HealthBridge, store: KataDB, now: () => number): Prom
     // A workout that began before the source was chosen came from the previous source.
     const fresh = workouts.filter((w) => !known(w) && w.startedAt >= (c.since ?? 0))
     const ready = fresh.filter((w) => at - w.modifiedAt >= SETTLE_MS)
+    const read = async ({ modifiedAt: _, ...w }: WorkoutSummary): Promise<Workout> => {
+      const raw = await bridge.readMeasures({ from: w.startedAt, to: w.endedAt, source, id: w.id })
+      return { ...w, ...toMeasures(raw, w.startedAt, w.endedAt) }
+    }
     const full: Workout[] = []
-    for (const { modifiedAt: _, ...w } of ready) {
-      const raw = await bridge.readMeasures({ from: w.startedAt, to: w.endedAt, source })
-      full.push({ ...w, ...toMeasures(raw, w.startedAt, w.endedAt) })
+    for (const w of ready) full.push(await read(w))
+
+    // Imported before details existed, or with a route Kata could not read then: fill them while Health
+    // Connect still has the workout and it has settled. Only `details` changes, so the user's edits stay.
+    const imported = await importedActivities(store)
+    const canReadRoutes = status.granted.includes('route')
+    const fills: Parameters<typeof fillDetails>[0][number][] = []
+    for (const w of workouts) {
+      const row = known(w) && at - w.modifiedAt >= SETTLE_MS ? needsDetails(w, imported, canReadRoutes) : undefined
+      if (!row) continue
+      const details = detailsOf(await read(w), row.type, row.distanceKm)
+      if (details) fills.push({ activityId: row.id, externalId: w.id, details })
     }
 
     // Disconnected or changed meanwhile: do not write.
     const current = getConnection()
     if (!current.on || current.source?.app !== source) return { state: 'off' }
     const plan = await importWorkouts(full, store)
+    await fillDetails(fills, store)
     const added = plan.handled.filter((h) => h.outcome === 'imported' || h.outcome === 'merged').length
     saveConnection({ ...getConnection(), lastSync: at, lastAdded: added })
     return { state: 'done', added, waiting: fresh.length - ready.length }
