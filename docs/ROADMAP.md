@@ -31,7 +31,7 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 - **[Common] Move data between the two apps** — with the existing backup file.
 - **[Android] Import watch workouts** — from Health Connect, where Gadgetbridge writes them. Replaces file import and Strava sync.
 - **[Android] Workout detail data** — route, per-km splits, pace, cadence, elevation and steps read from Health Connect and kept with the workout; built, to check on the phone (ticket 11).
-- **[Common] Workout details** — heart rate, pace, splits and calories of an imported workout; design to approve first.
+- **[Common] Workout details** — every activity opens on a details screen: summary, splits, heart rate and route in tabs; imported workouts marked Watch in History. Built, to check on the phone (tickets 09, 10).
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
 - **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
 - **[Common] Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.
@@ -40,7 +40,7 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 ## Later
 
 - **[Android] Record runs with the phone's GPS** — the phone is often carried for music, so Kata can record the route itself and attach it to the watch workout. Needs the location permission and a notification while recording.
-- **[Android] Route map** — show a workout's route when there is one; must work without the internet or a map service.
+- **[Android] Route map** — the route is drawn on the details screen without a map; a real map background later, still without the internet or a map service.
 - **[Android] Daily heart rate and steps** — including the average heart rate of a Kata session.
 - **[Android] Sleep** — as much detail as the watch gives.
 - **[Android] Health dashboard** — last, once the reliable data is known.
