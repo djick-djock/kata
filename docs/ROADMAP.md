@@ -30,10 +30,10 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 - **[Android] Private signed builds** — built daily by the private repo `kata-android-builds`; a newer build installs over an older one and keeps the data (0.1.58 over 0.1.55).
 - **[Common] Latest on Home** — one tile per type (activities and routine categories) with the newest entry, how long ago and its key numbers, opening its details.
 - **[Common] Used in routines** — an exercise shows how many routines use it and opens the list of them.
+- **[Common] Move data between the two apps** — backup from Kata test or Kata Light restored into Kata; counts checked on the phone. Guide in `app/README.md`.
 
 ## Next
 
-- **[Common] Move data between the two apps** — tests and guide done (`app/README.md`). Left: compare counts on the phone after the move.
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
 - **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
 - **[Common] Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.
