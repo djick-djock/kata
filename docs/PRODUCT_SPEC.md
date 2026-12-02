@@ -18,6 +18,7 @@ Pushed screens (no tab bar): Routine builder, Exercise detail, New routine sheet
 
 - Logo + "Kata", date, greeting.
 - **This week**: 7 day circles (Mon–Sun), filled with the category colour of the day's activity; today is outlined. Shows the active-day streak.
+- **Latest**: one tile per type already done, newest first, so the last run or stretch is visible without opening History. Types are the activities (Run, Walk, Bike, Swim, Other, logged or imported) and played routines by category (Strength, HIIT, Stretch, Mobility, Meditation; a session counts once a step is done). Each tile shows the type with its category dot, how long ago ("Today", "Yesterday", "3 days ago", then a short date past a week) and the key numbers: distance, duration and pace for an activity (a watch icon when imported), the routine name and duration for a routine, or the percent when it was stopped early. Tapping a tile opens that entry's details. Hidden when nothing has been done yet.
 - **Pinned routine** card (sage background) with a Play button → starts the player directly.
 - **Quick start**: horizontal list of other routines.
 - **Log an activity** → Log activity screen.

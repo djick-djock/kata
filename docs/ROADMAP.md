@@ -30,6 +30,7 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 
 ## Next
 
+- **[Common] Latest on Home** — built: one tile per type (activities and routine categories) with the newest entry, how long ago and its key numbers, opening its details. Left: check it on the phone.
 - **[Android] Private signed builds** — built daily by the private repo `kata-android-builds` and installed on the phone (Kata 0.1.55). Left: check that a newer build installs over an older one and keeps the data.
 - **[Common] Move data between the two apps** — tests and guide done (`app/README.md`). Left: compare counts on the phone after the move.
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
