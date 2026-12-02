@@ -171,3 +171,12 @@ export function firstExerciseRef(routine: KataRoutine): { exerciseId: string; va
 export function stepCount(routine: KataRoutine): number {
   return routine.blocks.reduce((n, b) => n + b.steps.length, 0)
 }
+
+/** Routines with at least one catalog step for this exercise (any variant). Each routine counts once; order is kept. */
+export function routinesUsingExercise(routines: readonly KataRoutine[], exerciseId: string): KataRoutine[] {
+  return routines.filter((r) => r.blocks.some((b) => b.steps.some((s) => s.ref.type === 'exercise' && s.ref.exerciseId === exerciseId)))
+}
+
+export function usedInLabel(count: number): string {
+  return `Used in ${count} ${count === 1 ? 'routine' : 'routines'}`
+}

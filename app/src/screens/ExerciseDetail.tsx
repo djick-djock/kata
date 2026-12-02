@@ -1,25 +1,31 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { drawingFor, findExercise, localized } from '../catalog'
 import { getExerciseLink, normaliseLink, removeExerciseLink, setExerciseLink } from '../data/exercise-links'
+import { listRoutines } from '../data/routines'
+import type { KataRoutine } from '../data/routine-types'
+import { formatLength } from '../routines/format'
+import { routinesUsingExercise, routineTotal, usedInLabel } from '../routines/model'
+import { Sheet } from '../ui/Sheet'
 import { AddToRoutine } from './AddToRoutine'
 import { Drawing } from '../ui/Drawing'
-import { BackIcon, LinkIcon, PlusIcon } from '../ui/Icons'
+import { BackIcon, ChevronRightIcon, LinkIcon, PlusIcon } from '../ui/Icons'
 import { CATEGORY_LABEL, formatMeasure } from './exercise-format'
 import './exercises.css'
+import './routines.css'
 
 export function ExerciseDetail() {
   const { id = '' } = useParams()
-  return <ExerciseInfo exerciseId={id} />
+  return <ExerciseInfo exerciseId={id} showUsedIn />
 }
 
 /**
  * The exercise details. As a route it links back to the library and offers "Add to a routine".
  * Opened from the routine builder (`onBack` given) it goes back through `onBack` and shows `footer`
- * (a Back button) instead of the add button.
+ * (a Back button) instead of the add button. `showUsedIn` adds the "Used in N routines" row (standalone screen only).
  */
-export function ExerciseInfo({ exerciseId: id, initialVariantId, onBack, footer }: { exerciseId: string; initialVariantId?: string; onBack?: () => void; footer?: ReactNode }) {
+export function ExerciseInfo({ exerciseId: id, initialVariantId, onBack, footer, showUsedIn }: { exerciseId: string; initialVariantId?: string; onBack?: () => void; footer?: ReactNode; showUsedIn?: boolean }) {
   const exercise = findExercise(id)
   const [variantId, setVariantId] = useState<string | undefined>(() => {
     const first = findExercise(id)?.variants?.[0]?.id
@@ -81,6 +87,7 @@ export function ExerciseInfo({ exerciseId: id, initialVariantId, onBack, footer 
         <h2 className="section">Tips</h2>
         <p className="tips">{localized(exercise.tips)}</p>
         <VideoLink exerciseId={exercise.id} />
+        {showUsedIn && <UsedIn exerciseId={exercise.id} />}
       </div>
       {!onBack && added && (
         <p className="toast" role="status">Added to {added.name}. <Link to={`/routines/${added.id}`}>Open</Link></p>
@@ -97,6 +104,48 @@ export function ExerciseInfo({ exerciseId: id, initialVariantId, onBack, footer 
         />
       )}
     </div>
+  )
+}
+
+const catColor = (c: KataRoutine['category']) => `var(--color-category-${c === 'meditation' ? 'mobility' : c})`
+
+function UsedIn({ exerciseId }: { exerciseId: string }) {
+  const navigate = useNavigate()
+  const [used, setUsed] = useState<KataRoutine[]>([])
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    let live = true
+    void listRoutines().then((all) => live && setUsed(routinesUsingExercise(all, exerciseId)))
+    return () => { live = false }
+  }, [exerciseId])
+
+  if (used.length === 0) return null
+  return (
+    <>
+      <button type="button" className="used-in" onClick={() => setOpen(true)}>
+        <span className="used-in__label">{usedInLabel(used.length)}</span>
+        <ChevronRightIcon />
+      </button>
+      {open && (
+        <Sheet title="Used in" onClose={() => setOpen(false)}>
+          <ul className="copylist">
+            {used.map((r) => {
+              const d = routineTotal(r)
+              return (
+                <li key={r.id}>
+                  <button type="button" onClick={() => navigate(`/routines/${r.id}`)}>
+                    <span className="dot" style={{ background: catColor(r.category) }} />
+                    <span className="copylist__name">{r.name}</span>
+                    <span className="copylist__len">{formatLength(d.seconds, d.approximate)}</span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </Sheet>
+      )}
+    </>
   )
 }
 
