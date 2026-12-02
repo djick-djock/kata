@@ -30,7 +30,8 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 - **[Android] Private signed builds** — the APK is built by a private repo and installed from the phone; public later.
 - **[Common] Move data between the two apps** — with the existing backup file.
 - **[Android] Import watch workouts** — from Health Connect, where Gadgetbridge writes them. Replaces file import and Strava sync.
-- **[Common] Workout details** — heart rate, pace and calories of an imported workout; design to approve first.
+- **[Android] Workout detail data** — route, per-km splits, pace, cadence, elevation and steps read from Health Connect and kept with the workout; built, to check on the phone (ticket 11).
+- **[Common] Workout details** — heart rate, pace, splits and calories of an imported workout; design to approve first.
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
 - **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
 - **[Common] Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.
