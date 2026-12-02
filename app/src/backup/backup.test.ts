@@ -199,6 +199,30 @@ describe('moving data between the two builds', () => {
     expect(await snapshot(back)).toEqual(await snapshot(web))
   })
 
+  it('workout details from the Android build import into the web build unchanged, next to rows without them', async () => {
+    const details = {
+      route: [[0, 45.50123, -73.56712, 31], [600, 45.5101, -73.5702]],
+      splits: [{ km: 1, meters: 1000, seconds: 331, pace: 331, bpm: 142 }, { km: 2, meters: 412, seconds: 140, pace: 340 }],
+      pace: [[0, null], [300, 331], [600, 340]],
+      cadence: [[0, 164], [300, 168]],
+      elevationGainM: 12,
+      steps: 1580,
+    }
+    const android = fresh()
+    await android.activities.bulkPut([
+      { id: 'hc-1', type: 'run', startedAt: 1, durationSeconds: 471, distanceKm: 1.412, source: 'health-connect', externalId: 'w1', details } as never,
+      { id: 'hc-2', type: 'walk', startedAt: 2, durationSeconds: 60, source: 'health-connect', externalId: 'w2', details: { routeBlocked: true } },
+      { id: 'hc-3', type: 'walk', startedAt: 3, durationSeconds: 60, source: 'health-connect', externalId: 'w3', details: {} },
+      { id: 'old', type: 'run', startedAt: 4, durationSeconds: 60, source: 'health-connect', externalId: 'w4' },
+    ])
+    const text = JSON.stringify(await exportAll(android))
+    const web = fresh()
+    await importBackupText(web, text)
+    expect(await snapshot(web)).toEqual(await snapshot(android))
+    expect((await web.activities.get('hc-1'))?.details).toEqual(details)
+    expect(await web.activities.get('old')).not.toHaveProperty('details')
+  })
+
   it('an older backup with fewer tables and rows lacking the newer optional fields still imports', async () => {
     const old = {
       app: 'kata',
