@@ -110,6 +110,14 @@ class HealthPlugin : Plugin() {
         startActivityForResult(call, intent, "accessAnswered")
     }
 
+    /** The app's own label ("Kata", or "Kata test" in debug builds), as Health Connect lists it. */
+    @PluginMethod
+    fun appName(call: PluginCall) {
+        val label = context.applicationInfo.loadLabel(context.packageManager).toString()
+        call.resolve(JSObject().put("name", label))
+    }
+
+    /** Whatever the user chose, the answer is the status afterwards: no error when nothing changed, the app decides. */
     @ActivityCallback
     private fun accessAnswered(call: PluginCall?, @Suppress("UNUSED_PARAMETER") result: ActivityResult) {
         if (call != null) run(call) { statusObject() }

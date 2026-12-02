@@ -58,8 +58,11 @@ export type RouteResult = { state: 'data'; points: Located[] } | { state: 'conse
 /** The native side: android/.../HealthPlugin.kt. Errors carry `code`: DENIED, BUSY or FAILED. */
 export interface HealthBridge {
   status(): Promise<HealthStatus>
+  /** Resolves with the status afterwards, also when the window closed without changing anything. */
   requestAccess(): Promise<HealthStatus>
   openAccessSettings(): Promise<void>
+  /** The app's label: "Kata", or "Kata test" in debug builds. */
+  appName(): Promise<{ name: string }>
   listWorkouts(o: { from: number; to: number; source?: string }): Promise<{ workouts: WorkoutSummary[]; sources: SourceApp[] }>
   /** `id`: the workout's record id, to read its route too. */
   readMeasures(o: { from: number; to: number; source: string; id?: string }): Promise<RawMeasures>

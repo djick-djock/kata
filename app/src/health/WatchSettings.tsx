@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { App } from '@capacitor/app'
 import { Sheet } from '../ui/Sheet'
-import { health, type HealthStatus, type SourceApp } from './bridge'
+import { health, type HealthBridge, type HealthStatus, type SourceApp } from './bridge'
 import { getConnection, onConnectionChange, saveConnection, withSource } from './connection'
 import { readFrom } from './import'
 import { syncAndFollow } from './auto-sync'
@@ -49,10 +49,26 @@ export function missingText(status: HealthStatus): string | null {
  * Routes cannot be asked for with the other measures: Health Connect gives them in its own settings.
  * Said only once a workout really has a route Kata could not read, so a watch without GPS never shows it.
  */
-export function routeText(status: HealthStatus, blocked: number): string | null {
+export function routeText(status: HealthStatus, blocked: number, app = 'Kata'): string | null {
   if (status.granted.includes('route') || blocked <= 0) return null
   const which = blocked === 1 ? '1 workout has a route' : `${blocked} workouts have a route`
-  return `${which} Kata may not read yet. In Health Connect, open App permissions, then Kata, and set Exercise routes to Always allow. Then sync again.`
+  return `${which} ${app} may not read yet. In Health Connect, open App permissions, then ${app}, open Exercise routes and choose Always allow. Then sync again.`
+}
+
+/** Steps for allowing the reads by hand, when asking did not give them. `app` is the label Health Connect lists. */
+export function stepsText(app: string): string {
+  return `In Health Connect, open App permissions, then ${app}, and turn on Allow all.`
+}
+
+/**
+ * "Change access": ask first; only when reads are still missing afterwards, open Health Connect.
+ * `manual` says the owner has to finish by hand.
+ */
+export async function changeAccess(b: Pick<HealthBridge, 'requestAccess' | 'openAccessSettings'>): Promise<{ status: HealthStatus; manual: boolean }> {
+  const status = await b.requestAccess()
+  if (!missingText(status)) return { status, manual: false }
+  await b.openAccessSettings()
+  return { status, manual: true }
 }
 
 /** Settings group of the Android build: connect to Health Connect, choose the source, sync. */
@@ -66,6 +82,8 @@ export default function WatchSettings() {
   const [msg, setMsg] = useState<{ text: string; error: boolean } | null>(null)
 
   const [blocked, setBlocked] = useState(0)
+  const [appName, setAppName] = useState('Kata')
+  const [manual, setManual] = useState(false)
 
   const refresh = useCallback(async () => {
     try {
@@ -77,6 +95,7 @@ export default function WatchSettings() {
   }, [])
   useEffect(() => {
     void refresh()
+    health.appName().then((a) => setAppName(a.name), () => undefined)
     const off = onConnectionChange(() => {
       setConn(getConnection())
       setMsg(null) // an older result no longer applies
@@ -126,10 +145,15 @@ export default function WatchSettings() {
     await sync()
   })
   const openSettings = () => act(() => health.openAccessSettings())
+  const change = () => act(async () => {
+    const r = await changeAccess(health)
+    setStatus(r.status)
+    setManual(r.manual)
+  })
 
   const granted = status?.granted.includes('exercise') ?? false
   const missing = status && missingText(status)
-  const routes = status && routeText(status, blocked)
+  const routes = status && routeText(status, blocked, appName)
   const needSource = conn.on && granted && !conn.source
 
   useEffect(() => {
@@ -197,8 +221,9 @@ export default function WatchSettings() {
                 </div>
               </div>
               {granted && missing && (
-                <p className="setnote">{missing} <button type="button" className="text-btn" disabled={busy} onClick={() => void openSettings()}>Change access</button></p>
+                <p className="setnote">{missing} <button type="button" className="text-btn" disabled={busy} onClick={() => void change()}>Change access</button></p>
               )}
+              {granted && missing && manual && <p className="setnote" data-testid="watch-steps">{stepsText(appName)}</p>}
               {granted && routes && (
                 <p className="setnote">{routes} <button type="button" className="text-btn" disabled={busy} onClick={() => void openSettings()}>Open Health Connect access</button></p>
               )}
