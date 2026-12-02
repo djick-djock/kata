@@ -9,8 +9,8 @@ const fromRow = (row: RoutineRow): KataRoutine => resolveRoutine({ ...row, pinne
  * Saves a routine. If it is pinned, every other routine is unpinned in the same transaction
  * (only one routine can be pinned). A `lastDone` already stored is never lost.
  */
-export async function saveRoutine(routine: KataRoutine, store: KataDB = db): Promise<KataRoutine> {
-  const saved: KataRoutine = { ...routine, updatedAt: Date.now() }
+export async function saveRoutine(routine: KataRoutine, store: KataDB = db, now: number = Date.now()): Promise<KataRoutine> {
+  const saved: KataRoutine = { ...routine, updatedAt: now }
   await store.transaction('rw', store.routines, async () => {
     const existing = await store.routines.get(routine.id)
     const lastDone = Math.max(existing?.lastDone ?? 0, routine.lastDone ?? 0) || undefined

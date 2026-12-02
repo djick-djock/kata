@@ -6,9 +6,10 @@ import type { KataRoutine } from '../data/routine-types'
 import { formatLast, formatLength } from '../routines/format'
 import { blankRoutine, firstExerciseRef, routineFromTemplate, routineTotal, stepCount, TEMPLATES } from '../routines/model'
 import { Drawing } from '../ui/Drawing'
-import { CopyIcon, PinIcon, PlayIcon, PlusIcon, SearchIcon, TemplateIcon } from '../ui/Icons'
+import { CopyIcon, PinIcon, PlayIcon, PlusIcon, RoutinesIcon, SearchIcon, TemplateIcon } from '../ui/Icons'
 import { Sheet } from '../ui/Sheet'
 import { CATEGORY_LABEL } from './exercise-format'
+import { useStarterInstall } from './StarterInstall'
 import './exercises.css'
 import './routines.css'
 
@@ -21,6 +22,8 @@ export function Routines() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<Category | null>(null)
   const [creating, setCreating] = useState(false)
+  const [note, setNote] = useState('')
+  const starters = useStarterInstall((message) => { setNote(message); void listRoutines().then(setRoutines) })
 
   useEffect(() => {
     let live = true
@@ -35,7 +38,7 @@ export function Routines() {
 
   async function create(make: () => KataRoutine | Promise<KataRoutine | undefined>) {
     const r = await make()
-    if (r) navigate(`/routines/${r.id}`)
+    if (r) navigate(`/routines/${r.id}/edit`)
   }
 
   return (
@@ -58,10 +61,12 @@ export function Routines() {
         ))}
       </div>
 
+      {note && <p className="starter-note" role="status">{note}</p>}
       {routines === null ? null : routines.length === 0 ? (
         <section className="empty">
           <h2>No routines yet</h2>
-          <p>Start from blank, a template or a copy, then press play.</p>
+          <p>Add the starter routines to play right away, or build your own with New.</p>
+          <button type="button" className="btn btn--primary empty__cta" disabled={starters.busy} onClick={() => void starters.install()}><RoutinesIcon />Add starter routines</button>
         </section>
       ) : shown.length === 0 ? (
         <p className="no-match">No routine matches. Try another search or clear a filter.</p>
@@ -76,6 +81,10 @@ export function Routines() {
           <button type="button" className="opt" onClick={() => void create(async () => { const r = blankRoutine(); await saveRoutine(r); return r })}>
             <span className="opt__icon"><PlusIcon /></span>
             <span className="opt__text"><strong>Start blank</strong><span>Name it, then add blocks and exercises</span></span>
+          </button>
+          <button type="button" className="opt" disabled={starters.busy} onClick={() => { setCreating(false); void starters.install() }}>
+            <span className="opt__icon"><RoutinesIcon /></span>
+            <span className="opt__text"><strong>Starter routines</strong><span>Ready to play: stretches, mobility, HIIT, calm. Adds the missing ones</span></span>
           </button>
           <div className="opt opt--col">
             <div className="opt__row">
@@ -118,6 +127,7 @@ export function Routines() {
           </div>
         </Sheet>
       )}
+      {starters.sheet}
     </>
   )
 }
@@ -138,7 +148,7 @@ function RoutineCard({ routine }: { routine: KataRoutine }) {
   const shape = routine.blocks.length > 1 ? `${routine.blocks.length} blocks` : `${moves} ${moves === 1 ? 'move' : 'moves'}`
   return (
     <li className="rcard">
-      <Link to={`/routines/${routine.id}`} className="rcard__main" aria-label={`Edit ${routine.name}`}>
+      <Link to={`/routines/${routine.id}`} className="rcard__main" aria-label={`Open ${routine.name}`}>
         <div className="rcard__art"><Drawing svg={ref ? drawingFor(ref.exerciseId, ref.variantId) : undefined} category={routine.category} label={routine.name} /></div>
         <div className="rcard__text">
           <span className="rcard__name">{routine.name}{routine.pinned && <span className="rcard__pin" role="img" aria-label="Pinned"><PinIcon /></span>}</span>

@@ -14,6 +14,8 @@ import { CATEGORY_LABEL } from './exercise-format'
 import './exercises.css'
 import './home.css'
 import './log.css'
+import './routines.css'
+import { useStarterInstall } from './StarterInstall'
 
 function greeting(d: Date) {
   const h = d.getHours()
@@ -36,6 +38,7 @@ export function Home() {
     return () => { live = false }
   }, [])
 
+  const starters = useStarterInstall(() => void listRoutines().then(setRoutines))
   const week = useHomeWeek(now)
   const pinned = routines?.find((r) => r.pinned)
   const others = (routines ?? []).filter((r) => !r.pinned && stepCount(r) > 0)
@@ -105,7 +108,13 @@ export function Home() {
             <Link to="/routines" className="home__all">All routines</Link>
           </div>
           {others.length === 0 ? (
-            <p className="no-match">{routines.length === 0 ? 'No routines yet. Build one in Routines.' : 'No other routines to start.'}</p>
+            routines.length === 0 ? (
+              <div className="home__none">
+                <strong>No routines yet</strong>
+                Add the starter routines to play right away, or build your own in Routines.
+                <button type="button" className="btn btn--primary empty__cta" disabled={starters.busy} onClick={() => void starters.install()}>Add starter routines</button>
+              </div>
+            ) : <p className="no-match">No other routines to start.</p>
           ) : (
             <ul className="qlist" data-testid="quick-start">
               {others.map((r) => {
@@ -125,6 +134,7 @@ export function Home() {
         </>
       )}
       <Link to="/log" className="homelog"><PlusIcon /> Log activity</Link>
+      {starters.sheet}
     </>
   )
 }

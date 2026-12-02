@@ -1,0 +1,1294 @@
+{
+ "formatVersion": 1,
+ "routines": [
+  {
+   "id": "after-the-run",
+   "name": "After the run",
+   "category": "stretch",
+   "blocks": [
+    {
+     "name": "Legs",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-quad-stretch"
+       },
+       "name": "Standing quad stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-hamstring-stretch"
+       },
+       "name": "Standing hamstring stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "wall-calf-stretch"
+       },
+       "name": "Wall calf stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "hip-flexor-stretch"
+       },
+       "name": "Half-kneeling hip flexor stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "figure-four-stretch"
+       },
+       "name": "Figure-four glute stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      }
+     ]
+    },
+    {
+     "name": "Cool down",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "butterfly-stretch"
+       },
+       "name": "Butterfly stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "lying-knee-to-chest"
+       },
+       "name": "Lying knee-to-chest",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "child-pose"
+       },
+       "name": "Child's pose",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "full-body-stretch",
+   "name": "Full body stretch",
+   "category": "stretch",
+   "blocks": [
+    {
+     "name": "Stretch",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-forward-fold"
+       },
+       "name": "Standing forward fold",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "cobra-stretch"
+       },
+       "name": "Cobra stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "child-pose"
+       },
+       "name": "Child's pose",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "downward-dog"
+       },
+       "name": "Downward dog",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-quad-stretch"
+       },
+       "name": "Standing quad stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-hamstring-stretch"
+       },
+       "name": "Standing hamstring stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "hip-flexor-stretch"
+       },
+       "name": "Half-kneeling hip flexor stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "figure-four-stretch"
+       },
+       "name": "Figure-four glute stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "pigeon-pose"
+       },
+       "name": "Pigeon pose",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "seated-spinal-twist"
+       },
+       "name": "Seated spinal twist",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "doorway-chest-stretch"
+       },
+       "name": "Doorway chest stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "cross-body-shoulder-stretch"
+       },
+       "name": "Cross-body shoulder stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "overhead-triceps-stretch"
+       },
+       "name": "Overhead triceps stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "lying-knee-to-chest"
+       },
+       "name": "Lying knee-to-chest",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "morning-mobility",
+   "name": "Morning mobility",
+   "category": "mobility",
+   "blocks": [
+    {
+     "name": "Wake up",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "cat-cow"
+       },
+       "name": "Cat-cow",
+       "kind": "mobility",
+       "measure": {
+        "type": "reps",
+        "reps": 10
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "thoracic-rotation"
+       },
+       "name": "Quadruped thoracic rotation",
+       "kind": "mobility",
+       "measure": {
+        "type": "reps",
+        "reps": 8
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arm-circles"
+       },
+       "name": "Arm circles",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "side-reach"
+       },
+       "name": "Side reach",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "marching-arm-raises"
+       },
+       "name": "Marching arm raises",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-forward-fold"
+       },
+       "name": "Standing forward fold",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "worlds-greatest-stretch"
+       },
+       "name": "World's greatest stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      }
+     ],
+     "warmUp": true
+    }
+   ]
+  },
+  {
+   "id": "desk-break",
+   "name": "Desk break",
+   "category": "mobility",
+   "blocks": [
+    {
+     "name": "Neck and shoulders",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "neck-side-stretch"
+       },
+       "name": "Neck side stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "cross-body-shoulder-stretch"
+       },
+       "name": "Cross-body shoulder stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "overhead-triceps-stretch"
+       },
+       "name": "Overhead triceps stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "doorway-chest-stretch"
+       },
+       "name": "Doorway chest stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-side-bend"
+       },
+       "name": "Standing side bend",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arm-circles"
+       },
+       "name": "Arm circles",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "warm-up-5-min",
+   "name": "Warm-up 5 min",
+   "category": "mobility",
+   "blocks": [
+    {
+     "name": "Warm-up",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "high-knees"
+       },
+       "name": "High knees",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "butt-kicks"
+       },
+       "name": "Butt kicks",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "jumping-jack"
+       },
+       "name": "Jumping jack",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arm-circles"
+       },
+       "name": "Arm circles",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "side-reach"
+       },
+       "name": "Side reach",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arms-open-close"
+       },
+       "name": "Arms open close",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "worlds-greatest-stretch"
+       },
+       "name": "World's greatest stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      }
+     ],
+     "warmUp": true
+    }
+   ]
+  },
+  {
+   "id": "20-min-full-body",
+   "name": "20 min full body",
+   "category": "hiit",
+   "blocks": [
+    {
+     "name": "Warmup",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "high-knees"
+       },
+       "name": "High knees",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "butt-kicks"
+       },
+       "name": "Butt kicks",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0,
+       "kind": "mobility"
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "side-reach"
+       },
+       "name": "Side reach",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0,
+       "kind": "mobility"
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "jumping-jack"
+       },
+       "name": "Jumping jack",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ],
+     "defaults": {
+      "workSeconds": 30,
+      "restSeconds": 0
+     },
+     "warmUp": true
+    },
+    {
+     "name": "Block A",
+     "repeat": 2,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "squat",
+        "variantId": "bodyweight"
+       },
+       "name": "Squat (Bodyweight)",
+       "kind": "strength",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-elbow-to-knee-crunches"
+       },
+       "name": "Standing elbow to knee crunches",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15,
+       "kind": "hiit"
+      }
+     ]
+    },
+    {
+     "name": "Block B",
+     "repeat": 2,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "rise-with-floor-touch"
+       },
+       "name": "Rise with floor touch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15,
+       "kind": "hiit"
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arm-circles"
+       },
+       "name": "Arm circles",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15
+      }
+     ]
+    },
+    {
+     "name": "Block C",
+     "repeat": 2,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "glute-bridge"
+       },
+       "name": "Glute bridge",
+       "kind": "strength",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "crunch"
+       },
+       "name": "Crunch",
+       "kind": "strength",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15
+      }
+     ]
+    },
+    {
+     "name": "Block D",
+     "repeat": 2,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "up-and-overs"
+       },
+       "name": "Up and overs",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15,
+       "kind": "hiit"
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arms-open-close"
+       },
+       "name": "Arms open close",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 15,
+       "kind": "mobility"
+      }
+     ]
+    },
+    {
+     "name": "Warmup end",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "high-knees"
+       },
+       "name": "High knees",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "butt-kicks"
+       },
+       "name": "Butt kicks",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0,
+       "kind": "mobility"
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "side-reach"
+       },
+       "name": "Side reach",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0,
+       "kind": "mobility"
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "jumping-jack"
+       },
+       "name": "Jumping jack",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ],
+     "defaults": {
+      "workSeconds": 30,
+      "restSeconds": 0
+     },
+     "warmUp": true
+    }
+   ]
+  },
+  {
+   "id": "bodyweight-circuit",
+   "name": "Bodyweight circuit",
+   "category": "strength",
+   "blocks": [
+    {
+     "name": "Warm-up",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "high-knees"
+       },
+       "name": "High knees",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "arm-circles"
+       },
+       "name": "Arm circles",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "butt-kicks"
+       },
+       "name": "Butt kicks",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ],
+     "warmUp": true
+    },
+    {
+     "name": "Circuit",
+     "repeat": 3,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "squat",
+        "variantId": "bodyweight"
+       },
+       "name": "Squat (Bodyweight)",
+       "kind": "strength",
+       "measure": {
+        "type": "reps",
+        "reps": 15
+       },
+       "perSide": false,
+       "restAfterSeconds": 15
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "push-up",
+        "variantId": "standard"
+       },
+       "name": "Push-up (Standard)",
+       "kind": "strength",
+       "measure": {
+        "type": "reps",
+        "reps": 10
+       },
+       "perSide": false,
+       "restAfterSeconds": 15
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "reverse-lunge"
+       },
+       "name": "Reverse lunge",
+       "kind": "strength",
+       "measure": {
+        "type": "reps",
+        "reps": 8
+       },
+       "perSide": true,
+       "restAfterSeconds": 15
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "dead-bug"
+       },
+       "name": "Dead bug",
+       "kind": "strength",
+       "measure": {
+        "type": "reps",
+        "reps": 8
+       },
+       "perSide": true,
+       "restAfterSeconds": 15
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "plank"
+       },
+       "name": "Plank",
+       "kind": "strength",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ],
+     "restBetweenRoundsSeconds": 60
+    },
+    {
+     "name": "Cool down",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "child-pose"
+       },
+       "name": "Child's pose",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 45
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "cobra-stretch"
+       },
+       "name": "Cobra stretch",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "lying-knee-to-chest"
+       },
+       "name": "Lying knee-to-chest",
+       "kind": "stretch",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": true,
+       "restAfterSeconds": 0
+      }
+     ],
+     "warmUp": true
+    }
+   ]
+  },
+  {
+   "id": "tabata-burn",
+   "name": "Tabata burn",
+   "category": "hiit",
+   "blocks": [
+    {
+     "name": "Warm-up",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "high-knees"
+       },
+       "name": "High knees",
+       "kind": "mobility",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "jumping-jack"
+       },
+       "name": "Jumping jack",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 30
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ],
+     "warmUp": true
+    },
+    {
+     "name": "Tabata 1",
+     "repeat": 4,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "mountain-climber"
+       },
+       "name": "Mountain climber",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": false,
+       "restAfterSeconds": 10
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "squat",
+        "variantId": "bodyweight"
+       },
+       "name": "Squat (Bodyweight)",
+       "kind": "strength",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": false,
+       "restAfterSeconds": 10
+      }
+     ],
+     "restAfterBlockSeconds": 60
+    },
+    {
+     "name": "Tabata 2",
+     "repeat": 4,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "jumping-jack"
+       },
+       "name": "Jumping jack",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": false,
+       "restAfterSeconds": 10
+      },
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "standing-elbow-to-knee-crunches"
+       },
+       "name": "Standing elbow to knee crunches",
+       "kind": "hiit",
+       "measure": {
+        "type": "time",
+        "seconds": 20
+       },
+       "perSide": false,
+       "restAfterSeconds": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calm-box-breathing",
+   "name": "Calm: box breathing",
+   "category": "meditation",
+   "blocks": [
+    {
+     "name": "Breathe",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "box-breathing"
+       },
+       "name": "Box breathing (4-4-4-4)",
+       "kind": "meditation",
+       "measure": {
+        "type": "time",
+        "seconds": 240
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calm-5-min-sit",
+   "name": "Calm: 5 min sit",
+   "category": "meditation",
+   "blocks": [
+    {
+     "name": "Sit",
+     "repeat": 1,
+     "steps": [
+      {
+       "ref": {
+        "type": "exercise",
+        "exerciseId": "silent-sit"
+       },
+       "name": "Silent sit",
+       "kind": "meditation",
+       "measure": {
+        "type": "time",
+        "seconds": 300
+       },
+       "perSide": false,
+       "restAfterSeconds": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

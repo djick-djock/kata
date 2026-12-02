@@ -154,3 +154,17 @@
 .step-info__text { white-space: pre-wrap; line-height: 1.5; margin: 0; }
 .step-info__hint { color: var(--color-textMuted); margin: 0 0 var(--space-3); }
 .detail__cta { display: grid; gap: var(--space-2); }
+
+/* Routine view: the builder's look, read-only */
+.rview .builder__title { margin: var(--space-2) 0; }
+.block__head--static { cursor: default; }
+.step__main--view { padding-left: var(--space-3); }
+.step__info { flex: none; display: grid; place-items: center; width: 32px; color: var(--color-textMuted); }
+
+/* Starter routines */
+.starter-note { margin: var(--space-3) 0 0; color: var(--color-accentText); font-weight: 600; font-size: 15px; }
+.empty__cta { margin-top: var(--space-4); gap: var(--space-2); }
+.conflict { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--space-4); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-field); }
+.conflict__name { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.conflict__actions { display: flex; gap: var(--space-2); }
+.conflict__actions .btn { flex: 1; min-height: 48px; }

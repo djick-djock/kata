@@ -24,6 +24,8 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 
 ## Next
 
+- **[Common] Routine view** — tapping a routine shows it read-only, with Edit, Play and Step by step. Spec in `.scratch/kata-routine-view/`.
+- **[Common] Starter routines** — a ready-made set shipped with both builds, offered when there is no routine, updatable without losing your changes.
 - **[Android] Kata Android shell** — the same app installed on the phone, with sound, vibration, screen-awake and backup checked again. Spec in `.scratch/kata-android/`.
 - **[Android] Private signed builds** — the APK is built by a private repo and installed from the phone; public later.
 - **[Common] Move data between the two apps** — with the existing backup file.

@@ -1,22 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { CATEGORIES, drawingFor, findExercise, type Category } from '../catalog'
+import { CATEGORIES, findExercise } from '../catalog'
 import { deleteRoutine, loadRoutine, saveRoutine } from '../data/routines'
 import type { KataRoutine, RoutineBlock, RoutineStep } from '../data/routine-types'
 import { formatTotal } from '../routines/format'
-import { blockTotal, catalogStep, customStep, duplicateBlock, infoParam, moveItem, newBlock, nextBlockName, parseInfoParam, routineTotal, stepName, type InfoTarget } from '../routines/model'
-import { Drawing } from '../ui/Drawing'
+import { catalogStep, customStep, duplicateBlock, infoParam, moveItem, newBlock, nextBlockName, parseInfoParam, routineTotal, stepName, type InfoTarget } from '../routines/model'
 import { BackIcon, ChevronDownIcon, GripIcon, InfoIcon, PinIcon, PlayIcon, PlusIcon, RepeatIcon, StepByStepIcon, TrashIcon } from '../ui/Icons'
 import { Sheet } from '../ui/Sheet'
 import { Stepper } from '../ui/Stepper'
 import { useDragReorder } from '../ui/useDragReorder'
-import { ExerciseInfo } from './ExerciseDetail'
-import { CATEGORY_LABEL, formatMeasure } from './exercise-format'
+import { CATEGORY_LABEL } from './exercise-format'
 import { ExercisePicker } from './ExercisePicker'
+import { blockMeta, catColor, InfoLayer, StepDrawing, StepPills } from './routine-parts'
 import './exercises.css'
 import './routines.css'
-
-const catColor = (c: Category) => `var(--color-category-${c === 'meditation' ? 'mobility' : c})`
 
 export function RoutineBuilder() {
   const { id = '' } = useParams()
@@ -66,9 +63,11 @@ export function RoutineBuilder() {
     else setSearchParams({}, { replace: true })
   }
 
+  /** Back to the routine's view: the previous page when the editor was opened from it, else in place of the editor. */
   async function leave() {
     await chain.current
-    navigate('/routines')
+    if ((location.state as { fromView?: boolean } | null)?.fromView) navigate(-1)
+    else navigate(`/routines/${id}`, { replace: true })
   }
 
   if (routine === undefined) return null
@@ -201,11 +200,7 @@ function BlockCard({ block, index, canMoveUp, canMoveDown, isLast, onMove, onDup
 }) {
   const { listRef, handleProps } = useDragReorder((from, to) => onChange((b) => ({ ...b, steps: moveItem(b.steps, from, to) })))
   const [confirm, setConfirm] = useState(false)
-  const dur = blockTotal(block)
-  const moves = `${block.steps.length} ${block.steps.length === 1 ? 'move' : 'moves'}`
-  const meta = block.warmUp
-    ? `${moves} · no rest · ${formatTotal(dur.seconds, dur.approximate)}`
-    : `${moves} · ${block.repeat} ${block.repeat === 1 ? 'round' : 'rounds'} · ${formatTotal(dur.seconds, dur.approximate)}`
+  const meta = blockMeta(block)
   return (
     <section className={`block${block.warmUp ? ' block--warmup' : ''}`} aria-label={block.name}>
       <button type="button" className="block__head" aria-expanded={!collapsed} aria-label={`${block.name}, ${collapsed ? 'expand' : 'collapse'}`} onClick={onToggle}>
@@ -259,8 +254,7 @@ function BlockCard({ block, index, canMoveUp, canMoveDown, isLast, onMove, onDup
                 <button type="button" className="step__main" aria-label={`Edit ${s.name}`} onClick={() => onEdit(s.id)}>
                   <span className="thumb"><StepDrawing step={s} /></span>
                   <span className="step__name">{s.name}{s.perSide && <span className="step__side">per side</span>}</span>
-                  <span className="pill-work">{s.measure.type === 'time' ? `${s.measure.seconds}s` : `×${s.measure.reps}`}</span>
-                  {!block.warmUp && s.restAfterSeconds > 0 && <span className="pill-rest">{s.restAfterSeconds}s</span>}
+                  <StepPills step={s} warmUp={!!block.warmUp} />
                 </button>
                 <button type="button" className="info-btn" aria-label={`Details: ${s.name}`} onClick={() => onInfo(s.id)}><InfoIcon /></button>
               </li>
@@ -271,57 +265,6 @@ function BlockCard({ block, index, canMoveUp, canMoveDown, isLast, onMove, onDup
       )}
     </section>
   )
-}
-
-function InfoLayer({ info, routine, fromPicker, onClose, onEditStep }: { info: InfoTarget; routine: KataRoutine; fromPicker: boolean; onClose: () => void; onEditStep: (blockId: string, stepId: string) => void }) {
-  const backBtn = (label: string) => <button type="button" className="btn btn--primary btn--block btn--tall" onClick={onClose}>{label}</button>
-  let body: React.ReactNode
-  if (info.type === 'exercise') {
-    body = <ExerciseInfo exerciseId={info.exerciseId} initialVariantId={info.variantId} onBack={onClose} footer={backBtn(fromPicker ? 'Back to the picker' : 'Back to the routine')} />
-  } else {
-    let owner: RoutineBlock | undefined
-    let step: RoutineStep | undefined
-    for (const b of routine.blocks) { const s = b.steps.find((x) => x.id === info.stepId); if (s) { owner = b; step = s } }
-    if (!owner || !step) {
-      body = <div className="detail"><div className="detail__scroll"><button type="button" className="icon-btn" aria-label="Back" onClick={onClose}><BackIcon /></button><p className="no-match">This step is no longer in the routine.</p></div></div>
-    } else if (step.ref.type === 'exercise') {
-      body = <ExerciseInfo exerciseId={step.ref.exerciseId} initialVariantId={step.ref.variantId} onBack={onClose} footer={backBtn('Back to the routine')} />
-    } else {
-      const details = step.details?.trim()
-      const blockId = owner.id
-      const stepId = step.id
-      body = (
-        <div className="detail">
-          <div className="detail__scroll">
-            <div className="detail__bar"><button type="button" className="icon-btn" aria-label="Back" onClick={onClose}><BackIcon /></button></div>
-            <div className="detail__art"><Drawing category="mobility" label={step.name} /></div>
-            <h1 className="detail__title">{step.name}</h1>
-            <p className="step-info__meta">{formatMeasure(step.measure.type === 'time' ? { type: 'time', value: step.measure.seconds } : { type: 'reps', value: step.measure.reps }, !!step.perSide)}</p>
-            <h2 className="section">Details</h2>
-            {details ? <p className="step-info__text">{details}</p> : (
-              <>
-                <p className="step-info__hint">No details yet. Add a few notes on how to do this step.</p>
-                <button type="button" className="btn" onClick={() => onEditStep(blockId, stepId)}>Add details</button>
-              </>
-            )}
-          </div>
-          <div className="detail__cta">
-            {details ? <button type="button" className="btn btn--block" onClick={() => onEditStep(blockId, stepId)}>Edit step</button> : null}
-            {backBtn('Back to the routine')}
-          </div>
-        </div>
-      )
-    }
-  }
-  return <div className="info-layer" role="dialog" aria-modal="true" aria-label="Details">{body}</div>
-}
-
-function StepDrawing({ step }: { step: RoutineStep }) {
-  if (step.ref.type === 'exercise') {
-    const ex = findExercise(step.ref.exerciseId)
-    if (ex) return <Drawing svg={drawingFor(ex.id, step.ref.variantId)} category={ex.category} label={step.name} />
-  }
-  return <Drawing category="mobility" label={step.name} />
 }
 
 function StepEditor({ step, warmUp, index, count, onChange, onMove, onRemove, onClose }: {

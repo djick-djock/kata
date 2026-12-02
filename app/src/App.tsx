@@ -6,6 +6,7 @@ import { Home } from './screens/Home'
 import { LogActivity } from './screens/LogActivity'
 import { Play } from './screens/Play'
 import { RoutineBuilder } from './screens/RoutineBuilder'
+import { RoutineView } from './screens/RoutineView'
 import { Routines } from './screens/Routines'
 import { SessionComplete } from './screens/SessionComplete'
 import { SessionDetails } from './screens/SessionDetails'
@@ -25,7 +26,8 @@ export function App() {
         <Route path="history" element={<History />} />
       </Route>
       <Route path="exercises/:id" element={<ExerciseDetail />} />
-      <Route path="routines/:id" element={<RoutineBuilder />} />
+      <Route path="routines/:id" element={<RoutineView />} />
+      <Route path="routines/:id/edit" element={<RoutineBuilder />} />
       <Route path="play/:routineId" element={<Play />} />
       <Route path="history/:sessionId" element={<SessionDetails />} />
       <Route path="session-complete" element={<SessionComplete />} />
