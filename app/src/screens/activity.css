@@ -1,0 +1,81 @@
+/* Workout details (ticket 10): option A's look with option C's tabs. Tokens only. */
+.adetail .detail__scroll { padding-top: var(--space-2); display: flex; flex-direction: column; }
+.adetail__nav { display: flex; align-items: center; justify-content: space-between; margin: 0 calc(-1 * var(--space-3)) var(--space-1); }
+.adetail__back { display: inline-flex; align-items: center; gap: 2px; min-height: 48px; padding: 0 var(--space-3) 0 var(--space-1); border: 0; background: none; color: var(--color-textMuted); font-size: 17px; font-weight: 500; cursor: pointer; border-radius: var(--radius-pill); }
+.adetail__back:focus-visible { outline: 2px solid var(--color-accentText); outline-offset: -2px; }
+.adetail__title { font-family: var(--font-display); font-weight: 600; font-size: 32px; letter-spacing: -0.01em; line-height: 1.15; display: flex; align-items: center; gap: var(--space-3); }
+.adetail__dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--color-category-run); }
+.adetail__meta { color: var(--color-textMuted); font-size: 15px; margin: var(--space-1) 0 var(--space-4); }
+.adetail__panel { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.acard { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-card); padding: var(--space-4); }
+.anum { font-family: var(--font-display); font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; white-space: nowrap; }
+.aunit { font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--color-textMuted); margin-left: 3px; letter-spacing: 0; }
+.acap { display: block; font-size: 14px; color: var(--color-textMuted); }
+.alabel { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--color-textMuted); margin: 0 0 var(--space-3); }
+
+/* Summary trio, always visible above the tabs. */
+.atrio { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: var(--space-4) var(--space-3); margin-bottom: var(--space-3); }
+.atrio > div { min-width: 0; padding: 0 var(--space-1); }
+.atrio > div + div { border-left: 1px solid var(--color-line); padding-left: var(--space-3); }
+.atrio .anum { display: block; font-size: 28px; line-height: 1.15; }
+.atrio .aunit { font-size: 13px; }
+
+/* Tabs: option C's segmented bar. */
+.atabs { display: grid; min-height: 48px; margin-bottom: var(--space-3); padding: var(--space-1); background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-pill); }
+.atabs__tab { min-height: 40px; border: 0; border-radius: var(--radius-pill); background: none; color: var(--color-textMuted); font-size: 15px; font-weight: 500; cursor: pointer; }
+.atabs__tab[aria-selected='true'] { background: var(--color-text); color: var(--color-bg); font-weight: 600; }
+.atabs__tab:focus-visible { outline: 2px solid var(--color-accentText); outline-offset: -2px; }
+
+/* Summary: route and heart peeks (tap to open their tab). */
+.apeek { display: grid; grid-template-columns: 112px 1fr; gap: var(--space-3); align-items: stretch; }
+.apeek--one { grid-template-columns: 1fr; }
+.apeek--one .apeek__route { width: 100%; height: 160px; }
+.apeek__route { width: 112px; height: 112px; padding: 0; overflow: hidden; cursor: pointer; color: inherit; }
+.apeek__hr { display: flex; flex-direction: column; justify-content: center; gap: var(--space-1); min-width: 0; min-height: 112px; padding: var(--space-2) 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; border-radius: var(--radius-field); }
+.apeek__avg .anum { font-size: 22px; }
+.apeek__route:focus-visible, .apeek__hr:focus-visible { outline: 2px solid var(--color-accentText); outline-offset: 2px; }
+
+/* Tiles (option A). */
+.atiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.atile { background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-field); padding: var(--space-3) var(--space-4); min-width: 0; }
+.atile .anum { display: block; font-size: 22px; line-height: 1.2; }
+
+/* Your notes. */
+.anotes .alabel { margin-bottom: var(--space-3); }
+.anotes__feel { display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-bg); font-size: 15px; font-weight: 500; }
+.anotes__text { margin-top: var(--space-3); font-size: 16px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.anotes__feel:last-child { margin-bottom: 0; }
+.asource { display: flex; align-items: center; gap: var(--space-2); font-size: 14px; color: var(--color-textMuted); margin-top: var(--space-1); }
+
+/* Splits (option A's table). */
+.asplits { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.asplits th { font-size: 13px; font-weight: 500; color: var(--color-textMuted); text-align: left; padding: 0 0 var(--space-2); }
+.asplits td { padding: var(--space-2) 0; font-size: 15px; border-top: 1px solid var(--color-line); vertical-align: middle; }
+.asplits__km { width: 44px; color: var(--color-textMuted); }
+.asplits__p { width: 60px; font-family: var(--font-display); font-weight: 600; font-size: 17px; }
+.asplits .asplits__h { width: 44px; text-align: right; color: var(--color-textMuted); font-size: 14px; }
+.asplits__note { margin-top: var(--space-3); font-size: 13px; }
+.abar { display: block; height: 8px; border-radius: 4px; background: var(--color-surfaceRaised); position: relative; margin-right: var(--space-3); }
+.abar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--color-accent); }
+.abar--best i { background: var(--color-accentText); }
+
+/* Charts. */
+.achart__head { display: flex; justify-content: space-between; align-items: baseline; }
+.ahr { display: flex; align-items: baseline; gap: var(--space-5); margin-bottom: var(--space-3); }
+.ahr .anum { font-size: 24px; }
+.aline { display: block; width: 100%; overflow: visible; }
+.aaxis { display: flex; justify-content: space-between; margin-top: var(--space-2); font-size: 12px; color: var(--color-textMuted); }
+
+/* Route. */
+.aroute { padding: 0 0 var(--space-2); overflow: hidden; }
+.aroute__svg { display: block; width: 100%; height: auto; }
+
+/* Edit sheet. */
+.asheet__actions { display: inline-flex; margin-right: calc(-1 * var(--space-3)); }
+.asheet__cancel { color: var(--color-textMuted); font-weight: 500; }
+.asheet__chips { flex-wrap: wrap; overflow: visible; }
+.asheet__chips .chip { min-height: 48px; padding: 0 var(--space-3); }
+.alocked { display: flex; gap: var(--space-3); align-items: flex-start; padding: var(--space-3) var(--space-4); border-radius: var(--radius-field); background: var(--color-surfaceRaised); color: var(--color-textMuted); font-size: 14px; line-height: 1.45; }
+.alocked svg { flex: none; margin-top: 1px; }
+.asheet__delete { align-self: center; }

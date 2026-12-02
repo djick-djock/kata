@@ -5,7 +5,7 @@ import { listSessions, type SessionRow } from '../data/sessions'
 import { listActivities, type ActivityRow } from '../data/activities'
 import { activityMonthTotals, canGoNext, monthGrid, monthLabel, monthOf, formatDistance, recentItems, shiftMonth, toEntries } from '../history/calendar'
 import { currentStreak, dayKey, monthMarkers, monthStats } from '../history/streak'
-import { BackIcon, PlusIcon, SettingsIcon } from '../ui/Icons'
+import { BackIcon, PlusIcon, SettingsIcon, WatchIcon } from '../ui/Icons'
 import { Empty } from '../ui/Empty'
 import { BackupNudge } from '../backup/BackupNudge'
 import './history.css'
@@ -119,8 +119,8 @@ export function History() {
                 <span className="recent__name">{r.name}</span>
                 <span className="recent__when">{r.when}{r.detail && ` · ${r.detail}`}</span>
               </div>
-              <span className={`recent__status${r.partial ? ' recent__status--partial' : ''}${r.kind === 'activity' ? ' recent__status--logged' : ''}`}>
-                {r.status}
+              <span className={`recent__status${r.partial ? ' recent__status--partial' : ''}${r.kind === 'activity' && !r.imported ? ' recent__status--logged' : ''}${r.imported ? ' recent__status--watch' : ''}`}>
+                {r.imported ? <span className="recent__watch"><WatchIcon />{r.status}</span> : r.status}
                 {r.partial && <small>Partial</small>}
               </span>
             </Link>

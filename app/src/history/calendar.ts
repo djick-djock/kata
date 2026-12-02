@@ -93,8 +93,10 @@ export interface RecentItem {
   when: string
   /** Activity rows: "28:40 · 5:31 /km" after the time. */
   detail?: string
-  /** "Done", "72%" or "Logged". */
+  /** "Done", "72%", "Logged" or (imported activities) "Watch". */
   status: string
+  /** Activity rows: true when it came from an import (the watch). */
+  imported?: boolean
   partial: boolean
   startedAt: number
 }
@@ -139,11 +141,12 @@ export function recentItems(sessions: readonly SessionRow[], now: number, limit 
     ...activities.map((a): RecentItem => ({
       kind: 'activity',
       id: a.id,
-      to: `/log/${a.id}`,
+      to: `/activity/${a.id}`,
       ...activityRowText(a),
       category: 'run',
       when: formatWhen(a.startedAt, now, timeZone),
-      status: 'Logged',
+      status: a.source === 'manual' ? 'Logged' : 'Watch',
+      imported: a.source !== 'manual',
       partial: false,
       startedAt: a.startedAt,
     })),

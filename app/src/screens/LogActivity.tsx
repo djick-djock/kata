@@ -30,7 +30,10 @@ function toTimestamp(date: string, time: string): number | undefined {
 export function LogActivity() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const hasHistory = useLocation().key !== 'default'
+  const location = useLocation()
+  const hasHistory = location.key !== 'default'
+  // Opened with Edit from the details screen: after a delete, that screen is gone too.
+  const fromDetails = (location.state as { fromDetails?: boolean } | null)?.fromDetails === true
   const [ready, setReady] = useState(!id)
   const [missing, setMissing] = useState(false)
   const [type, setType] = useState<ActivityType>('run')
@@ -97,7 +100,8 @@ export function LogActivity() {
     if (!id || !window.confirm('Delete this activity?')) return
     await deleteActivity(id)
     notify('Activity deleted')
-    leave()
+    if (fromDetails && hasHistory) navigate(-2)
+    else leave()
   }
 
   if (missing) {

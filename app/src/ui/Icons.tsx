@@ -63,6 +63,16 @@ export const TrashIcon = () => (
   <Icon size={20}><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" /></Icon>
 )
 
+export const WatchIcon = ({ size = 18 }: { size?: number }) => (
+  <Icon size={size}><rect x="6" y="6" width="12" height="12" rx="3.5" /><path d="M9 6l.6-3h4.8L15 6M9 18l.6 3h4.8L15 18" /><path d="M12 9.5V12l1.5 1.5" /></Icon>
+)
+export const PencilIcon = () => (
+  <Icon size={18}><path d="M4 20h4L19 9l-4-4L4 16v4z" /><path d="M13 7l4 4" /></Icon>
+)
+export const LockIcon = () => (
+  <Icon size={18}><rect x="5" y="11" width="14" height="9" rx="2.5" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></Icon>
+)
+
 export const InfoIcon = () => (
   <Icon><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5.5" /><circle cx="12" cy="7.8" r="0.6" fill="currentColor" /></Icon>
 )
