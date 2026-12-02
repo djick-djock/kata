@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { duplicateBlock, newBlock, resolveRoutine } from './model'
+import { duplicateBlock, newBlock, resolveRoutine, routinesUsingExercise, usedInLabel } from './model'
+import type { KataRoutine, RoutineStep } from '../data/routine-types'
 import { blankRoutine, customStep } from './model'
 
 describe('duplicateBlock', () => {
@@ -44,5 +45,25 @@ describe('resolveRoutine custom steps named after catalog exercises', () => {
     expect(steps[1].ref).toEqual({ type: 'exercise', exerciseId: 'butt-kicks' })
     expect(steps[2].ref).toEqual({ type: 'custom' })
     expect(steps[2].name).toBe('My own thing')
+  })
+})
+
+describe('routinesUsingExercise', () => {
+  const mk = (id: string, ...refs: Array<[string, string?] | 'custom'>): KataRoutine => {
+    const r = blankRoutine()
+    r.id = id
+    r.blocks[0].steps = refs.map((x) => (x === 'custom'
+      ? customStep({ name: 'Mine', measure: { type: 'time', seconds: 30 } })
+      : { ...customStep({ name: 'x', measure: { type: 'time', seconds: 30 } }), ref: { type: 'exercise', exerciseId: x[0], variantId: x[1] } as RoutineStep['ref'] }))
+    return r
+  }
+  it('matches any variant and counts a routine once', () => {
+    const list = [mk('a', ['child-pose'], ['child-pose', 'v2']), mk('b', ['cat-cow']), mk('c', ['child-pose', 'v2']), mk('d', 'custom')]
+    expect(routinesUsingExercise(list, 'child-pose').map((r) => r.id)).toEqual(['a', 'c'])
+    expect(routinesUsingExercise(list, 'nope')).toEqual([])
+  })
+  it('words the count', () => {
+    expect(usedInLabel(1)).toBe('Used in 1 routine')
+    expect(usedInLabel(3)).toBe('Used in 3 routines')
   })
 })
