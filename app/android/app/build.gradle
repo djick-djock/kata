@@ -22,6 +22,19 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    // Release signing comes from the environment only (the private build repo sets it from its secrets).
+    // Without it, assembleRelease gives an unsigned APK; the key is never in this public repo.
+    def keystore = System.getenv('KATA_KEYSTORE_FILE')
+    signingConfigs {
+        if (keystore) {
+            release {
+                storeFile file(keystore)
+                storePassword System.getenv('KATA_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KATA_KEY_ALIAS')
+                keyPassword System.getenv('KATA_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         debug {
             // A test build installs next to the real app and never touches its data.
@@ -30,6 +43,7 @@ android {
         }
         release {
             resValue 'string', 'app_name', 'Kata'
+            if (keystore) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
