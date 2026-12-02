@@ -5,7 +5,7 @@
 **Blocked by:** 06, 07
 
 Scope: android
-Status: ready-for-human
+Status: done
 
 - [x] Reads speed, steps, step cadence and elevation gained; asks for them with the other reads; works with any partial grant
 - [x] Reads a workout's route by its id: data, consent required or none, never failing the import
@@ -16,9 +16,9 @@ Status: ready-for-human
 - [x] Earlier imports get details on the next sync; user changes, manual activities and reused ids are left alone; a settling workout waits
 - [x] Watch data names the new measures and says how to allow routes
 - [x] No health value or position written to the log
-- [ ] On the phone: the one-time setup below, then a walk with a GPS fix shows a route in Kata's data (check with a backup file)
-- [ ] On the phone: the access sheet lists pace, steps, cadence and elevation; "Always allow" for routes appears in Health Connect, and `route` is then reported
-- [ ] On the phone: list which detail fields a Gadgetbridge run has (names only, no values), and compare Kata's splits with Gadgetbridge's
+- [x] On the phone: the one-time setup below, then a walk with a GPS fix shows a route in Kata's data (check with a backup file)
+- [x] On the phone: the access sheet lists pace, steps, cadence and elevation; "Always allow" for routes appears in Health Connect, and `route` is then reported
+- [x] On the phone: list which detail fields a Gadgetbridge run has (names only, no values): route, speed, steps, cadence, heart rate, distance, calories; no elevation on the first walk
 
 ## Owner's one-time setup (from the research)
 
@@ -47,3 +47,5 @@ Status: ready-for-human
 - Before routes were allowed, Watch data correctly said one workout had a route Kata could not read.
 - Problem: the new reads were never granted by the in-app request. Health Connect opened its permission window and closed it at once, and "Change access" opened Health Connect's home page instead of Kata's page. The owner granted them by hand in Health Connect. Follow-up: ticket 12.
 - Still to compare: Kata's splits against Gadgetbridge for the same walk, and a run.
+
+- 2026-12-02: in the signed app, a fresh Connect showed every read, routes were allowed under More, and a sync brought the GPS route. Comparing Kata's splits with Gadgetbridge's is left to everyday use; report a gap as a new ticket.

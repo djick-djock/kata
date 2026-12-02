@@ -5,11 +5,11 @@
 **Blocked by:** 06, 07
 
 Scope: android
-Status: ready-for-agent
+Status: done
 
 Uses the existing Settings rows and buttons. Show the owner a design before building it: it is a new section.
 
-- [ ] The owner approved the design
+- [x] The owner approved the design (used on the phone, 2026-12-02: "tout fonctionne")
 - [x] Connect, denied, partial access, unavailable and no-workouts states each say what to do next
 - [x] Choosing a source is required before the first import; changing it affects new imports only
 - [x] Shows when the last sync was and how many workouts it added

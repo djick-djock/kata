@@ -21,17 +21,17 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 - **Feedback round 1** — exercise info from the picker and from routine steps, written details for custom exercises, and Owner mode reworked to list custom exercises in use (plus reading a backup file) instead of importing drawings.
 - **Backup and Owner mode** — export and restore of all data with a 14-day nudge, hidden Owner mode, Request drawing prompt and local drawing import.
 - **Hosting for family and friends** — the web app stays public on GitHub Pages as Kata Light.
-
-## Next
-
 - **[Common] Routine view** — tapping a routine shows it read-only, with Edit, Play and Step by step. Spec in `.scratch/kata-routine-view/`.
 - **[Common] Starter routines** — a ready-made set shipped with both builds, offered when there is no routine, updatable without losing your changes.
 - **[Android] Kata Android shell** — the same app installed on the phone, with sound, vibration, screen-awake and backup checked again. Spec in `.scratch/kata-android/`.
-- **[Android] Private signed builds** — the APK is built by a private repo and installed from the phone; public later.
-- **[Common] Move data between the two apps** — with the existing backup file.
 - **[Android] Import watch workouts** — from Health Connect, where Gadgetbridge writes them. Replaces file import and Strava sync.
-- **[Android] Workout detail data** — route, per-km splits, pace, cadence, elevation and steps read from Health Connect and kept with the workout; built, to check on the phone (ticket 11).
-- **[Common] Workout details** — every activity opens on a details screen: summary, splits, heart rate and route in tabs; imported workouts marked Watch in History. Built, to check on the phone (tickets 09, 10).
+- **[Android] Workout detail data** — route, per-km splits, pace, cadence, elevation and steps read from Health Connect and kept with the workout.
+- **[Common] Workout details** — every activity opens on a details screen: summary, splits, heart rate and route in tabs; imported workouts marked Watch in History.
+
+## Next
+
+- **[Android] Private signed builds** — built daily by the private repo `kata-android-builds` and installed on the phone (Kata 0.1.55). Left: check that a newer build installs over an older one and keeps the data.
+- **[Common] Move data between the two apps** — tests and guide done (`app/README.md`). Left: compare counts on the phone after the move.
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
 - **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
 - **[Common] Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.

@@ -5,7 +5,7 @@
 **Blocked by:** 01
 
 Scope: android
-Status: ready-for-agent
+Status: done
 
 Use AndroidX Health Connect in a local Capacitor plugin. Existing plugins were considered: Capawesome needs a paid plan, and the Capgo plugin's manifest declares write permissions. Neither documents routes.
 

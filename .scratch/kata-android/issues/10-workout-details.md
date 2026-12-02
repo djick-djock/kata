@@ -5,13 +5,13 @@
 **Blocked by:** 07, 09
 
 Scope: common
-Status: ready-for-human
+Status: done
 
 - [x] Matches the approved design, in light and dark, at 400 px wide
 - [x] Missing values leave no empty boxes
 - [x] Editing keeps heart rate, calories, route, source and id
 - [x] Works in both builds; tests and both builds pass
-- [ ] On the phone: open a real imported run, check each tab, Android back after switching tabs, and the edit sheet
+- [x] On the phone: open a real imported run, check each tab, Android back after switching tabs, and the edit sheet
 
 ## Notes
 
