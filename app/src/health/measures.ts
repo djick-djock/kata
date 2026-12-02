@@ -25,11 +25,19 @@ export function totalDuring(spans: readonly Span[] | undefined, from: number, to
   return total > 0 ? total : undefined
 }
 
-/** Active calories when the app wrote them, else its total. */
-export function toMeasures(raw: RawMeasures, from: number, to: number): Pick<Workout, 'distanceMeters' | 'caloriesKcal' | 'heartRate'> {
+/** Active calories when the app wrote them, else its total. The detail samples go to details.ts as they are. */
+export function toMeasures(raw: RawMeasures, from: number, to: number): Pick<Workout, 'distanceMeters' | 'caloriesKcal' | 'heartRate' | 'detail'> {
   return {
     distanceMeters: totalDuring(raw.distance, from, to),
     caloriesKcal: totalDuring(raw.activeCalories, from, to) ?? totalDuring(raw.totalCalories, from, to),
     heartRate: raw.heartRate,
+    detail: {
+      route: raw.route?.state === 'data' ? raw.route.points : undefined,
+      routeBlocked: raw.route?.state === 'consent',
+      speed: raw.speed,
+      cadence: raw.cadence,
+      steps: totalDuring(raw.steps, from, to),
+      elevationGainM: totalDuring(raw.elevation, from, to),
+    },
   }
 }

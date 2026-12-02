@@ -5,6 +5,7 @@ import { health, type HealthStatus, type SourceApp } from './bridge'
 import { getConnection, onConnectionChange, saveConnection, withSource } from './connection'
 import { readFrom } from './import'
 import { syncAndFollow } from './auto-sync'
+import { blockedRoutes } from './store'
 import type { SyncResult } from './sync'
 
 const syncText = (r: SyncResult): { text: string; error: boolean } => {
@@ -29,14 +30,29 @@ function syncTime(ms: number | undefined): string {
   return d.toDateString() === new Date().toDateString() ? `Today ${time}` : `${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}, ${time}`
 }
 
-function missingText(status: HealthStatus): string | null {
+/** The measures Kata may not read, in plain words. Routes have their own text (routeText). */
+export function missingText(status: HealthStatus): string | null {
   const g = new Set(status.granted)
   const missing = [
     g.has('distance') ? '' : 'distance',
     g.has('activeCalories') || g.has('totalCalories') ? '' : 'calories',
     g.has('heartRate') ? '' : 'heart rate',
+    g.has('speed') ? '' : 'pace',
+    g.has('steps') ? '' : 'steps',
+    g.has('cadence') ? '' : 'cadence',
+    g.has('elevation') ? '' : 'elevation',
   ].filter(Boolean)
   return missing.length ? `No access to ${missing.join(', ')}: new workouts come without.` : null
+}
+
+/**
+ * Routes cannot be asked for with the other measures: Health Connect gives them in its own settings.
+ * Said only once a workout really has a route Kata could not read, so a watch without GPS never shows it.
+ */
+export function routeText(status: HealthStatus, blocked: number): string | null {
+  if (status.granted.includes('route') || blocked <= 0) return null
+  const which = blocked === 1 ? '1 workout has a route' : `${blocked} workouts have a route`
+  return `${which} Kata may not read yet. In Health Connect, open App permissions, then Kata, and set Exercise routes to Always allow. Then sync again.`
 }
 
 /** Settings group of the Android build: connect to Health Connect, choose the source, sync. */
@@ -49,12 +65,15 @@ export default function WatchSettings() {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState<{ text: string; error: boolean } | null>(null)
 
+  const [blocked, setBlocked] = useState(0)
+
   const refresh = useCallback(async () => {
     try {
       setStatus(await health.status())
     } catch {
       setStatus({ availability: 'unavailable', granted: [] })
     }
+    setBlocked(await blockedRoutes().catch(() => 0))
   }, [])
   useEffect(() => {
     void refresh()
@@ -87,7 +106,10 @@ export default function WatchSettings() {
     const now = Date.now()
     setSources((await health.listWorkouts({ from: readFrom(now, null), to: now })).sources)
   }
-  const sync = async () => setMsg(syncText(await syncAndFollow()))
+  const sync = async () => {
+    setMsg(syncText(await syncAndFollow()))
+    setBlocked(await blockedRoutes().catch(() => 0))
+  }
 
   const connect = () => act(async () => {
     const s = await health.requestAccess()
@@ -107,6 +129,7 @@ export default function WatchSettings() {
 
   const granted = status?.granted.includes('exercise') ?? false
   const missing = status && missingText(status)
+  const routes = status && routeText(status, blocked)
   const needSource = conn.on && granted && !conn.source
 
   useEffect(() => {
@@ -175,6 +198,9 @@ export default function WatchSettings() {
               </div>
               {granted && missing && (
                 <p className="setnote">{missing} <button type="button" className="text-btn" disabled={busy} onClick={() => void openSettings()}>Change access</button></p>
+              )}
+              {granted && routes && (
+                <p className="setnote">{routes} <button type="button" className="text-btn" disabled={busy} onClick={() => void openSettings()}>Open Health Connect access</button></p>
               )}
               <button type="button" className="btn btn--block" disabled={busy || !granted} onClick={() => void act(sync)}>{busy ? 'Syncing...' : 'Sync now'}</button>
             </>

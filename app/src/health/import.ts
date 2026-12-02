@@ -1,4 +1,5 @@
-import type { ActivityRow, ActivityType, SessionRow } from '../data/db'
+import type { ActivityRow, ActivityType, SessionRow, WorkoutDetails } from '../data/db'
+import { buildDetails, type DetailInput } from './details'
 
 /**
  * Pure import rules: Health Connect workouts plus what Kata already holds in, rows to write out.
@@ -27,7 +28,12 @@ export interface Workout {
   distanceMeters?: number
   caloriesKcal?: number
   heartRate?: { at: number; bpm: number }[]
+  /** Route, speed, cadence, steps and elevation, when they were read. Present (even empty) means "read". */
+  detail?: WorkoutDetail
 }
+
+/** The detail samples of a workout, as the bridge gives them (see details.ts). */
+export type WorkoutDetail = Omit<DetailInput, 'type' | 'startedAt' | 'endedAt' | 'distanceMeters' | 'heartRate'>
 
 /** What an imported activity stores in `heartRate`. */
 export interface HeartRateData {
@@ -106,6 +112,27 @@ function measuresOf(w: Workout): Pick<ActivityRow, 'distanceKm' | 'calories' | '
   return out
 }
 
+/**
+ * The activity's `details`, undefined when the detail data was not read. Splits add up to the distance the
+ * activity shows (`distanceKm`), else to the workout's own.
+ */
+export function detailsOf(w: Workout, type: ActivityType, distanceKm?: number): WorkoutDetails | undefined {
+  if (!w.detail) return undefined
+  const distanceMeters = distanceKm !== undefined ? distanceKm * 1000 : w.distanceMeters
+  return buildDetails({ ...w.detail, type, startedAt: w.startedAt, endedAt: w.endedAt, distanceMeters, heartRate: w.heartRate })
+}
+
+/**
+ * The imported activity that should get the details of this workout: imported from Health Connect (never a
+ * manual one, even with an id), the same id and start (a reused id at another time is another workout),
+ * and no details yet, or a route that was blocked and can be read now.
+ */
+export function needsDetails(w: Pick<Workout, 'id' | 'startedAt'>, activities: readonly ActivityRow[], canReadRoutes: boolean): ActivityRow | undefined {
+  return activities.find((a) =>
+    a.source === HEALTH_SOURCE && a.externalId === w.id && Math.abs(a.startedAt - w.startedAt) <= REWRITE_WINDOW_MS &&
+    (a.details === undefined || (a.details.routeBlocked === true && canReadRoutes)))
+}
+
 /** Share of the workout (0..1) that an interval covers. */
 function coverage(w: Pick<Workout, 'startedAt' | 'endedAt'>, from: number, to: number): number {
   return Math.max(0, Math.min(w.endedAt, to) - Math.max(w.startedAt, from)) / (w.endedAt - w.startedAt)
@@ -163,7 +190,8 @@ export function planImport(
       filled.distanceKm ??= m.distanceKm
       filled.calories ??= m.calories
       filled.heartRate ??= m.heartRate
-      for (const k of ['distanceKm', 'calories', 'heartRate'] as const) if (filled[k] === undefined) delete filled[k]
+      filled.details ??= detailsOf(w, type, filled.distanceKm)
+      for (const k of ['distanceKm', 'calories', 'heartRate', 'details'] as const) if (filled[k] === undefined) delete filled[k]
       put(filled)
       done('merged')
       continue
@@ -184,6 +212,8 @@ export function planImport(
       externalId: w.id,
       ...measuresOf(w),
     }
+    const details = detailsOf(w, type, row.distanceKm)
+    if (details) row.details = details
     if (type === 'other') {
       const name = w.title?.trim() || typeLabel(w.exerciseType)
       if (name) row.notes = name
