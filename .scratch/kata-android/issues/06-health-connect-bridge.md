@@ -15,7 +15,7 @@ Use AndroidX Health Connect in a local Capacitor plugin. Existing plugins were c
 - [x] Lists the source apps that have workouts, and reads workouts by date and source, all pages
 - [x] Each workout carries id, source, type, title, start, end and whatever measures exist
 - [x] Clear errors for denied access and rate limits
-- [ ] On the phone, a Gadgetbridge run comes back; list here which fields it has (names only, no values)
+- [x] On the phone, a Gadgetbridge run comes back; list here which fields it has (names only, no values)
 - [x] No health values written to the log
 
 ## Notes
@@ -25,3 +25,5 @@ Use AndroidX Health Connect in a local Capacitor plugin. Existing plugins were c
 - Checked on an Android 37 emulator with a throwaway app writing runs (distance, calories, heart rate per second, and a bare one).
 - Open: a real Gadgetbridge run on the phone. Compare its distance and calories with Gadgetbridge's own screen.
 - Not seen for real: the busy (rate limit) error, Android 13 and earlier.
+
+- Phone, 2026-12-01 (Gadgetbridge, Huawei watch): a walk came back with id, source, type, title, start, end, distance, active and total calories, heart-rate samples, speed samples, steps, cadence and a GPS route. No elevation record for that walk.

@@ -40,3 +40,10 @@ Status: ready-for-human
 - Shared change (common): the activity form keeps `details` when editing; `ActivityRow` and `activities.ts` carry the type.
 - Merging with a manual activity fills empty details too, like heart rate, with splits scaled to the manual distance. Later syncs never touch manual activities.
 - Unverified: whether Health Connect answers "consent required" for a workout with no route (then every workout would be marked until routes are allowed); the exact wording of the route dialog; Huawei's sample spacing (pace smoothing assumes 1 to 10 s).
+
+## Phone check, 2026-12-01
+
+- The walk imported earlier got its details on the next sync once Kata had the new reads and Exercise routes set to Always allow: route (248 points kept), splits, pace, cadence, steps. Detail screen shows all tabs.
+- Before routes were allowed, Watch data correctly said one workout had a route Kata could not read.
+- Problem: the new reads were never granted by the in-app request. Health Connect opened its permission window and closed it at once, and "Change access" opened Health Connect's home page instead of Kata's page. The owner granted them by hand in Health Connect. Follow-up: ticket 12.
+- Still to compare: Kata's splits against Gadgetbridge for the same walk, and a run.

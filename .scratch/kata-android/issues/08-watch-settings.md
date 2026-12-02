@@ -16,7 +16,7 @@ Uses the existing Settings rows and buttons. Show the owner a design before buil
 - [x] Import never delays opening the app, and never runs during a session
 - [x] Disconnect stops imports and keeps the activities
 - [x] Not present in Kata Light
-- [ ] A new run appears in History after Gadgetbridge syncs and Kata opens (checked on the phone)
+- [x] A new run appears in History after Gadgetbridge syncs and Kata opens (checked on the phone)
 
 ## Notes
 
