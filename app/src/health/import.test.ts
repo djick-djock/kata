@@ -2,10 +2,11 @@ import { describe, expect, it } from 'vitest'
 import type { ActivityRow, SessionRow } from '../data/db'
 import { activityMonthTotals, toEntries } from '../history/calendar'
 import { currentStreak, monthMarkers, monthStats } from '../history/streak'
-import { activityTypeOf, planImport, readFrom, summariseHeartRate, type HandledWorkout, type Workout } from './import'
+import { activityTypeOf, isKnown, planImport, readFrom, summariseHeartRate, type HandledWorkout, type Workout } from './import'
 
 const T = Date.UTC(2026, 10, 20, 12)
 const MIN = 60_000
+const DAY_MS = 86_400_000
 const run = (over: Partial<Workout> = {}): Workout => ({ id: 'w1', sourceApp: 'gb', exerciseType: 'running', startedAt: T, endedAt: T + 30 * MIN, ...over })
 const manual = (over: Partial<ActivityRow> = {}): ActivityRow => ({ id: 'm1', type: 'run', startedAt: T, durationSeconds: 1800, source: 'manual', ...over })
 const session = (from: number, to: number, stepsDone = 1) => ({ id: 's', startedAt: from, finishedAt: to, stepsDone }) as SessionRow
@@ -56,6 +57,26 @@ describe('identity', () => {
     expect(plan([run()], { activities: first.activities, handled: first.handled })).toEqual({ activities: [], handled: [] })
     expect(plan([run()], { activities: first.activities })).toEqual({ activities: [], handled: [] })
     expect(plan([run(), run()]).activities).toHaveLength(1)
+  })
+
+  it('imports a later workout that reuses a known id, without replacing the first', () => {
+    // Gadgetbridge numbers workouts per device and makes the id from that number: re-pairing the watch reuses old ids.
+    const first = plan([run()])
+    const walk = run({ exerciseType: 'walking', startedAt: T + 2 * DAY_MS, endedAt: T + 2 * DAY_MS + 30 * MIN })
+    const p = plan([walk], { activities: first.activities, handled: first.handled })
+    expect(p.activities).toMatchObject([{ id: `hc-w1-${walk.startedAt}`, type: 'walk', externalId: 'w1', startedAt: walk.startedAt }])
+    expect(p.handled).toMatchObject([{ id: 'w1', type: 'walk', startedAt: walk.startedAt, outcome: 'imported' }])
+    // Both are known from then on.
+    const all = { activities: [...first.activities, ...p.activities], handled: [...first.handled, ...p.handled] }
+    expect(plan([run(), walk], all)).toEqual({ activities: [], handled: [] })
+    expect(isKnown(walk, all)).toBe(true)
+  })
+
+  it('still skips a known id whose times were edited, as long as they cover the old start', () => {
+    const first = plan([run()])
+    for (const e of [first, { activities: first.activities, handled: [] }]) {
+      expect(plan([run({ startedAt: T - 5 * MIN, endedAt: T + 20 * MIN })], e)).toEqual({ activities: [], handled: [] })
+    }
   })
 
   it('treats the same app, type and start within 60 seconds as rewritten, and remembers the new id', () => {

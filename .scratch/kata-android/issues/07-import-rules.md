@@ -21,3 +21,4 @@ Status: done
 - No schema change: `calories` is an optional field, the ledger is the settings row `health.handled`. The activity form keeps calories when editing.
 - Ticket 06 must return lower-case Health Connect type names (`running_treadmill`), ms timestamps, metres and kcal, and leave missing measures out. Ticket 08 passes the source's "chosen on" time to `readFrom` as `notBefore`.
 - Workouts skipped because of a Kata session are in the ledger with outcome `session`, for the daily heart rate spec.
+- Found on the phone: Gadgetbridge makes a workout's id from a number it starts again when the watch is paired again, so a new walk came with the id of an earlier run and replaced it in Health Connect. A workout is now known by its id and its times: same id at another time is another workout, imported under a new activity id, and the earlier activity stays.

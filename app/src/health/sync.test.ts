@@ -48,6 +48,13 @@ describe('syncNow', () => {
     expect(b.readMeasures).toHaveBeenCalledOnce()
   })
 
+  it('imports a new workout that reuses the id of an imported one, and keeps both', async () => {
+    await sync(bridge([w({ startedAt: NOW - 3 * 24 * 60 * MIN, endedAt: NOW - 3 * 24 * 60 * MIN + 30 * MIN })]))
+    // The old record is gone from Health Connect: the app wrote the new workout over it.
+    expect(await sync(bridge([w({ exerciseType: 'walking' })]))).toEqual({ state: 'done', added: 1, waiting: 0 })
+    expect((await listActivities(store)).map((a) => a.type).sort()).toEqual(['run', 'walk'])
+  })
+
   it('waits for a workout that was just written, then imports it', async () => {
     expect(await sync(bridge([w({ modifiedAt: NOW - 59_000 })]))).toEqual({ state: 'done', added: 0, waiting: 1 })
     expect(await listActivities(store)).toEqual([])

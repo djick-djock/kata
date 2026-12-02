@@ -107,8 +107,19 @@ function measuresOf(w: Workout): Pick<ActivityRow, 'distanceKm' | 'calories' | '
 }
 
 /** Share of the workout (0..1) that an interval covers. */
-function coverage(w: Workout, from: number, to: number): number {
+function coverage(w: Pick<Workout, 'startedAt' | 'endedAt'>, from: number, to: number): number {
   return Math.max(0, Math.min(w.endedAt, to) - Math.max(w.startedAt, from)) / (w.endedAt - w.startedAt)
+}
+
+/**
+ * Whether Kata already holds this workout. The id alone is not enough: Gadgetbridge makes it from a number it
+ * starts again when the watch is paired again, so a new workout can carry the id of an old one.
+ * Same id and the times still meet: the same workout, possibly edited. Same id at another time: another workout.
+ */
+export function isKnown(w: Pick<Workout, 'id' | 'startedAt' | 'endedAt'>, existing: { activities: readonly ActivityRow[]; handled: readonly HandledWorkout[] }): boolean {
+  if (existing.handled.some((h) => h.id === w.id && h.startedAt >= w.startedAt - REWRITE_WINDOW_MS && h.startedAt <= w.endedAt)) return true
+  // Activities can hold an id the ledger does not: for example after restoring an edited backup.
+  return existing.activities.some((a) => a.source === HEALTH_SOURCE && a.externalId === w.id && coverage(w, a.startedAt, a.startedAt + a.durationSeconds * 1000) > 0)
 }
 
 export function planImport(
@@ -116,9 +127,6 @@ export function planImport(
   existing: { activities: readonly ActivityRow[]; sessions: readonly SessionRow[]; handled: readonly HandledWorkout[] },
 ): ImportPlan {
   const ledger = [...existing.handled]
-  const knownIds = new Set(ledger.map((h) => h.id))
-  // Activities can hold an id the ledger does not: for example after restoring an edited backup.
-  for (const a of existing.activities) if (a.source === HEALTH_SOURCE && a.externalId) knownIds.add(a.externalId)
   const current = new Map(existing.activities.map((a) => [a.id, a]))
   const changed = new Map<string, ActivityRow>()
   const added: HandledWorkout[] = []
@@ -126,11 +134,11 @@ export function planImport(
   const sessions = existing.sessions.filter((s) => s.stepsDone > 0)
 
   for (const w of [...workouts].sort((a, b) => a.startedAt - b.startedAt)) {
-    if (!w.id || knownIds.has(w.id) || !Number.isFinite(w.startedAt) || !(w.endedAt - w.startedAt >= 1000)) continue
+    if (!w.id || !Number.isFinite(w.startedAt) || !(w.endedAt - w.startedAt >= 1000)) continue
+    if (isKnown(w, { activities: [...current.values()], handled: ledger })) continue
     const type = activityTypeOf(w.exerciseType)
     const done = (outcome: HandledWorkout['outcome']) => {
       const entry: HandledWorkout = { id: w.id, sourceApp: w.sourceApp, type, startedAt: w.startedAt, outcome }
-      knownIds.add(w.id)
       ledger.push(entry)
       added.push(entry)
     }
@@ -167,7 +175,8 @@ export function planImport(
     }
 
     const row: ActivityRow = {
-      id: `hc-${w.id}`,
+      // A reused id must not replace the activity imported under it before.
+      id: current.has(`hc-${w.id}`) ? `hc-${w.id}-${w.startedAt}` : `hc-${w.id}`,
       type,
       startedAt: w.startedAt,
       durationSeconds: Math.round((w.endedAt - w.startedAt) / 1000),

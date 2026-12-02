@@ -1,5 +1,5 @@
 import { db, type KataDB } from '../data/db'
-import { HEALTH_SOURCE, planImport, type HandledWorkout, type ImportPlan, type Workout } from './import'
+import { isKnown, planImport, type HandledWorkout, type ImportPlan, type Workout } from './import'
 
 /** Settings-table row, so it is in every backup and both builds accept it. */
 const LEDGER_KEY = 'health.handled'
@@ -9,10 +9,10 @@ export async function loadHandled(store: KataDB = db): Promise<HandledWorkout[]>
   return Array.isArray(value) ? (value as HandledWorkout[]) : []
 }
 
-/** Ids that an import would skip, to avoid reading their measures again. */
-export async function knownIds(store: KataDB = db): Promise<Set<string>> {
-  const rows = await store.activities.where('externalId').above('').toArray()
-  return new Set([...(await loadHandled(store)).map((h) => h.id), ...rows.flatMap((a) => (a.source === HEALTH_SOURCE && a.externalId ? [a.externalId] : []))])
+/** Tells which workouts an import would skip, to avoid reading their measures again. */
+export async function knownWorkouts(store: KataDB = db): Promise<(w: Pick<Workout, 'id' | 'startedAt' | 'endedAt'>) => boolean> {
+  const existing = { activities: await store.activities.where('externalId').above('').toArray(), handled: await loadHandled(store) }
+  return (w) => isKnown(w, existing)
 }
 
 /** Applies the import rules in one transaction, so two imports at once cannot both add a workout. */

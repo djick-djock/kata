@@ -3,7 +3,7 @@ import type { HealthBridge } from './bridge'
 import { getConnection, saveConnection } from './connection'
 import { readFrom, type Workout } from './import'
 import { toMeasures } from './measures'
-import { importWorkouts, knownIds } from './store'
+import { importWorkouts, knownWorkouts } from './store'
 
 /** Apps write a workout and its measures one after the other, and an import is final: wait until it is complete. */
 export const SETTLE_MS = 60_000
@@ -33,9 +33,9 @@ async function run(bridge: HealthBridge, store: KataDB, now: () => number): Prom
 
     const at = now()
     const { workouts } = await bridge.listWorkouts({ from: readFrom(at, c.lastSync ?? null, c.since), to: at, source })
-    const known = await knownIds(store)
+    const known = await knownWorkouts(store)
     // A workout that began before the source was chosen came from the previous source.
-    const fresh = workouts.filter((w) => !known.has(w.id) && w.startedAt >= (c.since ?? 0))
+    const fresh = workouts.filter((w) => !known(w) && w.startedAt >= (c.since ?? 0))
     const ready = fresh.filter((w) => at - w.modifiedAt >= SETTLE_MS)
     const full: Workout[] = []
     for (const { modifiedAt: _, ...w } of ready) {
