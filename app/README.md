@@ -19,6 +19,23 @@ The real Kata app (Vite, React, TypeScript, Dexie, vite-plugin-pwa). The `spike/
 
 `__ANDROID__` is true only in this build. Use it in `src/platform` and `src/health`, never in screens.
 
+## Move your data to Kata Android
+
+Your routines, history and settings travel in one backup file. Do this once, on the phone that has the installed web app.
+
+1. In Kata Light (the web app), tap the gear (Settings) on Home or History, then in the Backup group tap **Export backup**. On Android Chrome the share sheet opens when it can: pick Drive, Files or "Save to device". If it does not open, the file `kata-backup-YYYY-MM-DD.json` is saved to the Downloads folder.
+2. Install Kata Android.
+3. In Kata Android, open Settings and tap **Import backup**. Pick the `.json` file. Read the confirmation, then tap **Replace everything**.
+4. Check the numbers against the web app: the number of routines (Routines tab), the month shown on History with its totals, and the Active streak at the top of History.
+5. If you want, remove the web app from the home screen (long-press the icon, then remove or uninstall). Keep the backup file until you are sure everything is there.
+
+Two things to know:
+
+- **Importing replaces everything** in the app you import into: routines, sessions, activities and settings. Nothing is merged. Do it in an empty Kata Android, or export a backup there first.
+- **The two apps do not sync with each other** after the move. They keep separate data on the phone. Anything you do in Kata Light after exporting stays there; to carry it over, export and import again.
+
+The backup format and database are the same in both builds, so the file also imports the other way (Kata Android to Kata Light).
+
 ## Layout
 
 `src/ui` shared components and CSS (tokens, theme), `src/screens` tab and pushed screens, `src/data` Dexie database, `src/engine` session engine (empty, later tickets), `src/audio` tone synthesis and cue player, `src/platform` wake lock, vibration, persistent storage, service worker registration.

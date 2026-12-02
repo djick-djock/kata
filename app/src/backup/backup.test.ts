@@ -135,6 +135,98 @@ describe('backup', () => {
   })
 })
 
+describe('moving data between the two builds', () => {
+  /** Both builds run this same code on this same schema, so build A exports, build B imports into a fresh database, then exports again. */
+  async function seedEverything(db: KataDB) {
+    await db.routines.bulkPut([
+      { id: 'r-plain', name: 'Morning', pinned: 1, updatedAt: 5, createdAt: 1, steps: [{ custom: true, name: 'Breathe' }] },
+      { id: 'r-starter', name: 'Starter stretch', pinned: 0, updatedAt: 6, createdAt: 2, lastDone: 9, starter: { id: 'full-body-stretch', fingerprint: 'abc123' }, blocks: [] },
+    ] as never)
+    await db.sessions.bulkPut([
+      { id: 's1', startedAt: 1, finishedAt: 2, routineId: 'r-plain', routineName: 'Morning', category: 'stretch', mode: 'play-all', durationSeconds: 60, stepsDone: 1, stepsTotal: 1, roundsDone: 1, roundsTotal: 1, percent: 100, completed: true, feel: 'good' },
+      { id: 's2', startedAt: 3, finishedAt: 4, routineName: 'Gone', category: 'workout', mode: 'step-by-step', durationSeconds: 30, stepsDone: 1, stepsTotal: 4, roundsDone: 0, roundsTotal: 2, percent: 25, completed: false },
+    ])
+    await db.activities.bulkPut([
+      { id: 'a-manual', type: 'run', startedAt: 3, durationSeconds: 1800, distanceKm: 5, source: 'manual', notes: 'Easy', feel: 'easy' },
+      { id: 'a-hc', type: 'bike', startedAt: 4_000_000, durationSeconds: 3600, distanceKm: 20.5, calories: 540, source: 'health-connect', externalId: 'hc-uuid-1', heartRate: [{ t: 0, bpm: 90 }, { t: 60, bpm: 131 }] },
+    ])
+    await db.settings.bulkPut([
+      { key: 'sound', value: false },
+      { key: 'volume', value: 0.4 },
+      { key: 'health.handled', value: [{ id: 'hc-uuid-1', startedAt: 4_000_000, endedAt: 7_600_000 }, { id: 'hc-uuid-2', startedAt: 8_000_000, endedAt: 8_500_000 }] },
+    ])
+    await db.exerciseLinks.bulkPut([{ exerciseId: 'plank', url: 'https://example.com/v' }, { exerciseId: 'squat', url: 'https://example.com/s' }])
+    await db.userDrawings.put({ key: 'squat--wide', svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><path d="M0 0 L1 1"/></svg>', updatedAt: 7 })
+  }
+
+  it('a backup of a full database imports into a fresh one and exports back identical', async () => {
+    const source = fresh()
+    await seedEverything(source)
+    const first = await exportAll(source)
+    const target = fresh()
+    await importBackupText(target, JSON.stringify(first))
+    const second = await exportAll(target)
+
+    expect(second.tables).toEqual(first.tables)
+    for (const name of Object.keys(first.tables)) expect(second.tables[name]).toHaveLength(first.tables[name].length)
+    expect(Object.keys(second.tables).sort()).toEqual(target.tables.map((t) => t.name).sort())
+    // Every kind of row was really present.
+    expect(first.tables.routines).toHaveLength(2)
+    expect(first.tables.sessions).toHaveLength(2)
+    expect(first.tables.activities).toHaveLength(2)
+    expect(first.tables.settings).toHaveLength(3)
+    expect(first.tables.exerciseLinks).toHaveLength(2)
+    expect(first.tables.userDrawings).toHaveLength(1)
+    // Optional fields survive.
+    expect(await target.routines.get('r-starter')).toMatchObject({ starter: { id: 'full-body-stretch', fingerprint: 'abc123' } })
+    expect(await target.routines.get('r-plain')).not.toHaveProperty('starter')
+    expect(await target.activities.get('a-hc')).toMatchObject({ source: 'health-connect', externalId: 'hc-uuid-1', calories: 540, heartRate: [{ t: 0, bpm: 90 }, { t: 60, bpm: 131 }] })
+    expect((await target.settings.get('health.handled'))?.value).toHaveLength(2)
+  })
+
+  it('works in both directions and replaces what the target already had', async () => {
+    const web = fresh()
+    const android = fresh()
+    await seedEverything(web)
+    await android.routines.put({ id: 'only-android', name: 'Mine', pinned: 0, updatedAt: 1, createdAt: 1 } as never)
+    await android.activities.put({ id: 'a-extra', type: 'walk', startedAt: 1, durationSeconds: 1, source: 'manual' })
+
+    await importAll(android, await exportAll(web))
+    expect(await snapshot(android)).toEqual(await snapshot(web))
+
+    const back = fresh()
+    await importAll(back, await exportAll(android))
+    expect(await snapshot(back)).toEqual(await snapshot(web))
+  })
+
+  it('an older backup with fewer tables and rows lacking the newer optional fields still imports', async () => {
+    const old = {
+      app: 'kata',
+      formatVersion: 1,
+      exportedAt: '2025-06-01T10:00:00.000Z',
+      tables: {
+        settings: [{ key: 'sound', value: true }],
+        routines: [{ id: 'old-r', name: 'Old', pinned: 0, updatedAt: 1, createdAt: 1 }],
+        sessions: [{ id: 'old-s', startedAt: 1, routineName: 'Old' }],
+        activities: [{ id: 'old-a', type: 'run', startedAt: 2, durationSeconds: 60, source: 'manual' }],
+      },
+    }
+    const target = fresh()
+    await seedEverything(target)
+    await importBackupText(target, JSON.stringify(old))
+    const out = await exportAll(target)
+    expect(out.tables.routines).toEqual(old.tables.routines)
+    expect(out.tables.activities).toEqual(old.tables.activities)
+    expect(out.tables.sessions).toEqual(old.tables.sessions)
+    expect(out.tables.settings).toEqual(old.tables.settings)
+    expect(out.tables.exerciseLinks).toEqual([])
+    expect(out.tables.userDrawings).toEqual([])
+    expect(await target.activities.get('old-a')).not.toHaveProperty('externalId')
+    expect(await target.routines.get('old-r')).not.toHaveProperty('starter')
+    expect(await target.settings.get('health.handled')).toBeUndefined()
+  })
+})
+
 describe('nudge', () => {
   const now = Date.UTC(2026, 5, 30)
   const ago = (d: number) => now - d * 86_400_000
