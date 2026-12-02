@@ -61,6 +61,24 @@ So a route is optional everywhere, and distance may be an estimate.
 - **Period read:** the last 30 days every time (the Health Connect limit without the extra history permission), further back after a longer pause. A watch can sync late, and reading again changes nothing. After choosing another source app, only workouts that start after the choice, so runs already imported from the first app do not come twice.
 - The last sync date is device-local, like the last backup date. Every handled workout (id, app, type, start, outcome) is kept in one settings row, so it travels in backups; that is what stops a deleted or rewritten workout from coming back.
 
+## Detail data
+
+What Gadgetbridge shows for a walk or run, kept with the imported activity. Research: `research-workout-details.md`. Ticket 11 builds the data; the screen is ticket 10, after the design (09).
+
+- **Read:** speed, steps, step cadence and elevation gained, from the chosen source app during the workout, like the other measures. The route is read from the workout itself, by its id.
+- **Routes need one more permission.** Health Connect does not give "exercise routes" with the other reads: only in its settings (App permissions, Kata, Exercise routes, Always allow) or in a dialog for one workout. Without it, a workout with a route is marked "route blocked", and Watch data says how to allow it. Once allowed, the next sync reads the routes still in Health Connect. Kata reads routes only in the foreground.
+- **Computed, then stored** in `details` on the activity (no new table, no schema version):
+  - per-km splits (time, pace, average heart rate), the last one partial, adding up to the distance the activity shows and to its duration;
+  - a smoothed pace series of at most 200 points, stopped (slower than 20 min/km) left blank;
+  - a cadence series of at most 200 points;
+  - elevation gain (the app's, else climbs in the route altitudes) and steps;
+  - the route simplified for drawing: at most 500 points, start and end kept, about 1 m precision.
+  Rules: header of `app/src/health/details.ts`. A 60-minute run with everything stays under 40 KB.
+- **Missing stays missing.** No route without a GPS fix, no splits from one average speed. An empty `details` means "read, nothing found", so it is not read again.
+- **Earlier imports get details** on a sync, while Health Connect still has the workout (the last 30 days) and it has settled: same record id and start. Only `details` is written, so the user's changes stay. Manual activities, even merged with a workout, and a reused id at another time are left alone.
+- **Both builds** keep `details` in backups. Kata Light stores and restores it unchanged, and will show it once the details screen exists. Editing an activity keeps it.
+- Laps and the watch's own per-km table are not in Health Connect; Kata's splits are computed and can differ from Gadgetbridge's by a few seconds.
+
 ## Testing Decisions
 
 - The import rules are a pure module: records and existing data in, rows to write out. Tested like the history engine, with no Android code.
@@ -73,7 +91,7 @@ So a route is optional everywhere, and distance may be an estimate.
 1. Shell on the phone (01), then device behaviour (02) and checks for both builds (03)
 2. Signed builds (04), then move the data over (05)
 3. Health Connect bridge (06) and import rules (07), then sync settings (08)
-4. Workout details: design (09), then build (10)
+4. Workout detail data (11), workout details: design (09), then build (10)
 
 ## Out of Scope
 
