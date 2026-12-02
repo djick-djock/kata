@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import { ActivityDetails } from './screens/ActivityDetails'
 import { ExerciseDetail } from './screens/ExerciseDetail'
 import { Exercises } from './screens/Exercises'
 import { History } from './screens/History'
@@ -33,6 +34,7 @@ export function App() {
       <Route path="session-complete" element={<SessionComplete />} />
       <Route path="log" element={<LogActivity />} />
       <Route path="log/:id" element={<LogActivity />} />
+      <Route path="activity/:id" element={<ActivityDetails />} />
       <Route path="settings" element={<Settings />} />
       <Route path="settings/custom-exercises" element={<CustomExercises />} />
       <Route path="*" element={<Shell />}>

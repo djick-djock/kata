@@ -72,8 +72,12 @@ describe('activity rows', () => {
       [act({ id: 'a1', startedAt: new Date(2026, 10, 24, 7, 15).getTime() }), act({ id: 'a2', startedAt: new Date(2026, 10, 23, 18, 0).getTime() })],
     )
     expect(items.map((i) => i.id)).toEqual(['s1', 'a1', 'a2', 's2'])
-    expect(items[1]).toMatchObject({ kind: 'activity', status: 'Logged', to: '/log/a1', when: 'Today · 7:15' })
+    expect(items[1]).toMatchObject({ kind: 'activity', status: 'Logged', to: '/activity/a1', when: 'Today · 7:15' })
     expect(items[0]).toMatchObject({ kind: 'session', to: '/history/s1' })
+  })
+  it('marks an imported activity Watch', () => {
+    const [item] = recentItems([], now, 20, undefined, [act({ id: 'w1', source: 'health-connect', externalId: 'x' })])
+    expect(item).toMatchObject({ status: 'Watch', imported: true, to: '/activity/w1' })
   })
 })
 
