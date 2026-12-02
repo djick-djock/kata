@@ -12,7 +12,7 @@ Screens referenced below are in `design/screens/`.
 
 Bottom tab bar with 4 tabs: **Home · Routines · Exercises · History**.
 
-Pushed screens (no tab bar): Routine builder, Exercise detail, New routine sheet, Player, Session complete, Log activity.
+Pushed screens (no tab bar): Routine builder, Exercise detail, New routine sheet, Player, Session complete, Log activity, Workout details.
 
 ## 2. Home — `01-home.png`
 
@@ -91,7 +91,7 @@ If a routine is stopped early, it is saved with the percentage completed.
 - Header with **+ Log** button.
 - Stats: routines this month, runs (count · km), **active-day streak**.
 - Month calendar: one dot for routines (green), one for logged activities (gold).
-- Recent list: routines (Done / %) and logged activities (Logged).
+- Recent list: routines (Done / %), activities logged by hand (Logged, grey) and imported workouts (watch icon and Watch, green). Tapping an activity opens its **workout details** (below).
 
 **Streak rule (decided):** any active day counts — a played routine **or** a manually logged activity.
 
@@ -104,6 +104,19 @@ For activities done outside the app (running, etc.):
 - How did it feel (optional), notes (optional)
 - Save to history.
 - Smartwatch import: **later**, not in v1.
+
+### Workout details (decided, ticket 09: option A's look with option C's tabs)
+
+Every activity opens on a details screen; nothing on it is an empty box.
+- Header: back to History, type with its category dot, date and time range, **Edit**.
+- A fixed summary card: distance, time, average pace (each only when known; pace only with a distance).
+- Tabs **Summary · Splits · Heart · Route**, each only when it has data; with only Summary there is no tab bar. The open tab is kept in the URL, so back leaves the screen.
+  - Summary: small route and heart-rate previews (tap to open their tab), tiles (calories, elevation gain, cadence, steps), feel and notes, the source ("From your watch · via Health Connect" or "Logged by you").
+  - Splits: per-km table (pace, bar, bpm; fastest km highlighted; a short last km shows its distance) and the pace curve.
+  - Heart: average, maximum and the curve over time. No zones.
+  - Route: drawn from its points on a plain card with start, finish and a scale bar; no map and no network.
+- Edit of an imported workout: a sheet with type, feel and notes; time, distance, heart rate, route and calories stay as measured. A manual activity opens the full Log activity form.
+- Same screen in Kata Light when a backup brings such activities.
 
 ## 9. Suggested data model (stack-agnostic)
 
