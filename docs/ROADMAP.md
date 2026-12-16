@@ -35,7 +35,7 @@ A request that names one app but touches shared behaviour is still `[Common]`, u
 ## Next
 
 - **[Common] Keep reporting bugs and UX tweaks** — each one becomes a small ticket and is fixed in the app.
-- **[Common] Feedback round 2** — player in landscape, bigger exercise image, automatic rest between exercises per block, Home with pinned routines above a compact Latest. Tickets in `.scratch/kata-feedback-2/`, layouts prototyped first.
+- **[Common] Feedback round 2** — player in landscape, bigger exercise image, automatic rest between exercises per block, Home with pinned routines above a compact Latest, a run and its stretch grouped as one workout. Tickets in `.scratch/kata-feedback-2/`, layouts prototyped first.
 - **[Common] Use it for a week or two** — real routines on a real phone, then list what annoys you. Cheapest way to find what matters.
 - **[Common] Review content and looks** — dark theme colours (derived, not designed), the how-to text for the 23 new exercises, and the five rough drawings.
 - **[Web] Device checks still pending** — touch drag in the builder, the real share sheet, installed-app storage grant, timing after leaving the app.
